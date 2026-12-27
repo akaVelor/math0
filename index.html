@@ -1318,6 +1318,53 @@
     #legend-pop.show { display: block; }
     #legend-pop h4 { font-size: 0.92rem; margin-bottom: 8px; }
     #legend-pop .legend-grid { display: grid; gap: 9px; }
+
+    /* =========================================================
+       READING LAYOUT — measure cap and formula lines
+       ========================================================= */
+    .q-ar-text, .fb-list li, .note p, .sub-box p, .card > p, .card li, .step-item {
+      max-width: 64ch;
+    }
+    .split { display: block; }
+    .split .line { display: block; margin: 3px 0; max-width: 64ch; }
+    .split .line.fxline {
+      direction: ltr; text-align: left;
+      padding-inline-start: 10px;
+      border-inline-start: 2px solid var(--math-border);
+      font-family: 'Cambria Math', 'Times New Roman', 'Consolas', monospace;
+      margin: 6px 0;
+    }
+    .chain {
+      display: block; margin: 10px 0; padding: 10px 12px;
+      background: var(--bg-surface-2); border-radius: 9px;
+      max-width: 100%; overflow-x: auto;
+    }
+    .chain .step {
+      display: block; direction: ltr; text-align: left;
+      padding: 3px 0 3px 10px;
+      font-family: 'Cambria Math', 'Times New Roman', 'Consolas', monospace;
+      border-inline-start: 2px solid transparent;
+    }
+    .chain .step.first { border-inline-start-color: var(--accent); }
+    .chain .step.last { border-inline-start-color: var(--c-ex); font-weight: 700; }
+    .chain .step .arrow { color: var(--text-muted); margin-inline-end: 7px; }
+    .chain .step.prose {
+      direction: rtl; text-align: right;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
+      padding: 7px 2px; border-inline-start-color: transparent !important;
+      font-weight: 400; color: var(--text);
+    }
+
+
+    /* formulas read as text inside prose, not as buttons */
+    .q-ar-text .m, .fb-list .m, .note .m, .split .m, .chain .step.prose .m,
+    .card p .m, .card li .m, .sub-box p .m {
+      background: rgba(148, 163, 184, 0.10);
+      border-color: transparent;
+      padding: 0 3px;
+    }
+    .split .line { line-height: 1.95; }
+    .chain .step.prose { line-height: 1.95; }
   </style>
 </head>
 <body>
@@ -2193,19 +2240,18 @@
     // touching a single character of the maths.
     // =========================================================================
     const AR_CHAR = /[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]/;
-    const MATHY = /[0-9=<>\u2264\u2265\u2260\u00b1\u00d7\u00f7\u222a\u2229\u2282\u2286\u2208\u2209\u2205\u221e\u221a\u00b7\u2212\[\]()]/;
     function bd(str) {
       if (str == null) return '';
       const s = String(str);
-      if (!MATHY.test(s)) return s;
+      if (!/[0-9]/.test(s)) return s;
       let out = '', i = 0;
       while (i < s.length) {
         if (AR_CHAR.test(s[i])) { out += s[i++]; continue; }
         let j = i;
         while (j < s.length && !AR_CHAR.test(s[j])) j++;
         const run = s.slice(i, j);
-        if (MATHY.test(run)) {
-          const m = run.match(/^(\s*)([\s\S]*?)(\s*)$/);
+        if (/[0-9]/.test(run)) {
+          const m = run.match(/^([\s:.,،؛!?]*)([\s\S]*?)([\s:.,،؛!?]*)$/);
           out += (m && m[2]) ? m[1] + '<bdi dir="ltr">' + m[2] + '</bdi>' + m[3] : run;
         } else {
           out += run;
@@ -3294,7 +3340,7 @@
       return `
         <details class="q-ar-box" ${prefs.showTrans ? 'open' : ''}>
           <summary>ترجمة السؤال والمصطلحات</summary>
-          <div class="q-ar-text">${q.ar}</div>
+          <div class="q-ar-text">${layoutRich(q.ar) || q.ar}</div>
           ${vHTML ? `<div class="q-vocab">${vHTML}</div>` : ''}
         </details>
       `;
@@ -3375,7 +3421,10 @@
                   <button class="btn" onclick="retryOpt('${q.id}','${unitId}')">إعادة المحاولة</button>
                 </div>
                 <ul class="fb-list">
-                  ${q.exp.map((e, i) => `<li class="${i === q.ans ? 'is-right' : ''}"><strong>${LETTERS[i]})</strong> ${e}</li>`).join('')}
+                  ${q.exp.map((e, i) => {
+                  const body = layoutRich(e, `<strong>${LETTERS[i]})</strong> `);
+                  return `<li class="${i === q.ans ? 'is-right' : ''}">${body || `<strong>${LETTERS[i]})</strong> ${e}`}</li>`;
+                }).join('')}
                 </ul>
               </div>
             `}
@@ -3798,6 +3847,192 @@
     }
 
 
+
+    // =========================================================================
+    // READING LAYOUT — long Arabic lines and formula-choked sentences
+    // Sentences that carry three or more formulas, and every implication chain,
+    // are broken into lines: Arabic reads as prose, formulas sit on their own
+    // line, a chain gets one step per line. No wording is touched.
+    // =========================================================================
+    const ARROW_SPLIT = /\s*(⇒|⇔|⟹|⟺)\s*/;
+
+    function richTokens(html) {
+      const out = [];
+      let i = 0, last = 0;
+      while (i < html.length) {
+        let start = html.indexOf('<bdi dir="ltr">', i);
+        let start2 = html.indexOf('<span class="m"', i);
+        let start3 = html.indexOf('<span class="mat"', i);
+        let start4 = html.indexOf('<span class="frac"', i);
+        const cands = [start, start2, start3, start4].filter(x => x >= 0);
+        if (!cands.length) break;
+        start = Math.min.apply(null, cands);
+        // walk forward to the matching close, counting nested spans
+        let j = html.indexOf('>', start) + 1;
+        let depth = 1;
+        while (j < html.length && depth > 0) {
+          const open = html.indexOf('<span', j);
+          const close = html.indexOf('</span>', j);
+          const bdiClose = html.indexOf('</bdi>', j);
+          if (html.substr(start, 4) === '<bdi') {
+            const end = html.indexOf('</bdi>', j);
+            if (end < 0) { j = html.length; break; }
+            j = end + 6; depth = 0; break;
+          }
+          if (close < 0) { j = html.length; break; }
+          if (open >= 0 && open < close) { depth++; j = open + 5; }
+          else { depth--; j = close + 7; }
+        }
+        if (start > last) out.push({ t: 'ar', h: html.slice(last, start) });
+        out.push({ t: 'fx', h: html.slice(start, j) });
+        last = j; i = j;
+      }
+      if (last < html.length) out.push({ t: 'ar', h: html.slice(last) });
+      return out;
+    }
+
+    function richCount(html) {
+      return richTokens(html).filter(x => x.t === 'fx').length;
+    }
+
+    // split the html into text / formula / arrow tokens, keeping arrows that sit
+    // inside a formula span as their own tokens so no tag is ever cut in half
+    function arrowTokens(html) {
+      const out = [];
+      richTokens(html).forEach(tok => {
+        const parts = tok.h.split(ARROW_SPLIT);
+        if (parts.length === 1) { out.push(tok); return; }
+        const wrap = tok.t === 'fx' ? tok.h.match(/^(<bdi dir="ltr">|<span class="m"[^>]*>)([\s\S]*)(<\/bdi>|<\/span>)$/) : null;
+        const inner = wrap ? wrap[2].split(ARROW_SPLIT) : parts;
+        inner.forEach((p, i) => {
+          if (i % 2 === 1) out.push({ t: 'arrow', h: p });
+          else if (p.trim()) out.push({ t: tok.t, h: wrap ? wrap[1] + p + wrap[3] : p });
+        });
+      });
+      return out;
+    }
+
+    function chainBlocks(html, prefix) {
+      const toks = arrowTokens(html);
+      if (!toks.some(t => t.t === 'arrow')) return null;
+      const segs = [], arrows = [];
+      let cur = [];
+      toks.forEach(t => {
+        if (t.t === 'arrow') { segs.push(cur); cur = []; arrows.push(t.h); }
+        else cur.push(t);
+      });
+      segs.push(cur);
+      const segHtml = seg => seg.map(t => t.h).join('');
+      const segLen = seg => segHtml(seg).replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim().length;
+      const joinable = segs.map(seg => segLen(seg) > 0 && segLen(seg) <= 95 && seg.some(t => t.t === 'fx'));
+      let best = null;
+      for (let i = 0; i < segs.length; i++) {
+        if (!joinable[i]) continue;
+        let j = i;
+        while (j + 1 < segs.length && joinable[j + 1]) j++;
+        if (!best || (j - i) > (best[1] - best[0])) best = [i, j];
+        i = j;
+      }
+      if (!best || best[1] - best[0] < 1) return null;
+      const a = best[0], b = best[1];
+      let out = '';
+      for (let i = 0; i < a; i++) {
+        out += segHtml(segs[i]);
+        if (i < a - 1) out += arrows[i];
+      }
+      const steps = [];
+      for (let k = a; k <= b; k++) {
+        const arrow = k === a ? (a > 0 ? arrows[a - 1] : '') : arrows[k - 1];
+        const lead = k === a && prefix ? prefix : '';
+        const proseRun = segs[k].filter(t => t.t === 'ar')
+          .reduce((mx, t) => Math.max(mx, t.h.replace(/<[^>]+>/g, '').trim().length), 0);
+        const isProse = proseRun > 20;
+        const bare = segHtml(segs[k]).replace(/<[^>]+>/g, '').replace(/\s+/g, '');
+        if (/^[.،؛!?]*$/.test(bare)) continue;
+        const cls = 'step' + (isProse ? ' prose' : '') + (k === a ? ' first' : '') + (k === b ? ' last' : '');
+        steps.push('<span class="' + cls + '">' + lead +
+          (arrow && !isProse ? '<span class="arrow">' + arrow + '</span>' : '') +
+          segHtml(segs[k]).trim() + '</span>');
+      }
+      out += '<span class="chain">' + steps.join('') + '</span>';
+      if (b < segs.length - 1) {
+        if (arrows[b]) out += '<span class="arrow">' + arrows[b] + '</span>';
+        for (let i = b + 1; i < segs.length; i++) {
+          out += segHtml(segs[i]);
+          if (i < segs.length - 1 && arrows[i]) out += '<span class="arrow">' + arrows[i] + '</span>';
+        }
+      }
+      if (/^\s*[.،؛]\s*$/.test(out)) out = '';
+      return out;
+    }
+
+    function splitBlock(html, prefix) {
+      const segs = richTokens(html);
+      const lines = [];
+      let cur = [];
+      const flush = () => { if (cur.length) { lines.push(cur); cur = []; } };
+      segs.forEach(seg => {
+        if (seg.t === 'fx') { cur.push(seg); return; }
+        const pieces = seg.h.split(/(?<=[،؛؟!.])\s+/);
+        pieces.forEach((piece, k) => {
+          if (piece.trim()) cur.push({ t: 'ar', h: piece });
+          if (k < pieces.length - 1) flush();
+        });
+      });
+      flush();
+      // a line that still carries three formulas on its own gets one formula per line
+      const finalLines = [];
+      lines.forEach(line => {
+        const fx = line.filter(x => x.t === 'fx').length;
+        const text = line.map(x => x.h).join('').trim();
+        const visLen = text.replace(/<[^>]+>/g, '').trim().length;
+        const bigFx = line.filter(x => x.t === 'fx' && x.h.replace(/<[^>]+>/g, '').trim().length >= 6).length;
+        if (fx >= 3 && visLen > 70 && bigFx >= 2) {
+          let acc = [];
+          line.forEach(x => {
+            if (x.t === 'fx' && acc.length && acc.some(y => y.t === 'fx')) {
+              finalLines.push(acc); acc = [x];
+            } else acc.push(x);
+          });
+          if (acc.length) finalLines.push(acc);
+        } else finalLines.push(line);
+      });
+      // glue short neighbouring lines back together so the block does not
+      // break into a column of two-word fragments
+      const merged = [];
+      finalLines.forEach(line => {
+        const vis = line.map(x => x.h).join('').replace(/<[^>]+>/g, '').trim().length;
+        const prev = merged[merged.length - 1];
+        if (prev) {
+          const prevVis = prev.map(x => x.h).join('').replace(/<[^>]+>/g, '').trim().length;
+          if (prevVis + vis <= 56) { merged[merged.length - 1] = prev.concat(line); return; }
+        }
+        merged.push(line);
+      });
+      finalLines.length = 0;
+      merged.forEach(l => finalLines.push(l));
+      let first = true;
+      return '<span class="split">' + finalLines.map(line => {
+        const inner = line.map(x => x.h).join('').trim();
+        if (!inner) return '';
+        const onlyFx = !/[\u0621-\u064A]/.test(inner.replace(/<[^>]+>/g, ''));
+        const lead = first && prefix ? prefix : '';
+        first = false;
+        return '<span class="line' + (onlyFx ? ' fxline' : '') + '">' + lead + inner + '</span>';
+      }).join('') + '</span>';
+    }
+
+    // returns replacement inner HTML, or null when the text is already fine
+    function layoutRich(html, prefix) {
+      if (!html) return null;
+      if (/[⇒⇔⟹⟺]/.test(html)) {
+        const c = chainBlocks(html, prefix);
+        if (c) return c;
+      }
+      if (richCount(html) >= 3) return splitBlock(html, prefix);
+      return null;
+    }
+
     // =========================================================================
     // COLOUR LANGUAGE — definitions, rules, mistakes, cautions, examples, exam
     // Applies to explanations only. Question cards stay completely plain.
@@ -3921,6 +4156,14 @@
           paintFinalSteps(card);
           paintVars(card);
           paintExamMarks(card);
+          card.querySelectorAll('p, li').forEach(el => {
+            if (el.closest('.q-card') || el.closest('.chain') || el.closest('.split')) return;
+            const chip = el.querySelector(':scope > .note-chip');
+            if (chip) chip.remove();
+            const out = layoutRich(el.innerHTML);
+            if (out) el.innerHTML = out;
+            if (chip) el.insertBefore(chip, el.firstChild);
+          });
         });
         sec.querySelectorAll('.note').forEach(n => paintKeywords(n));
       });
