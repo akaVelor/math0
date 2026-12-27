@@ -1499,8 +1499,8 @@
             <div class="card">
               <h3>6. قوانين المجموعات، الشمول والاستبعاد، والضرب الديكارتي</h3>
               <div class="eq-box" dir="ltr">
-                • De Morgan's Laws:  (A ∪ B)' = A' ∩ B'   |   (A ∩ B)' = A' ∪ B'<br/>
-                • Distributive Laws: A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C)   |   A ∪ (B ∩ C) = (A ∪ B) ∩ (A ∪ C)<br/>
+                • De Morgan's Laws:  (A ∪ B)' = A' ∩ B'<br/>(A ∩ B)' = A' ∪ B'<br/>
+                • Distributive Laws: A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C)<br/>A ∪ (B ∩ C) = (A ∪ B) ∩ (A ∪ C)<br/>
                 • Inclusion-Exclusion (2 sets): |A ∪ B| = |A| + |B| − |A ∩ B|<br/>
                 • Inclusion-Exclusion (3 sets): |A ∪ B ∪ C| = |A| + |B| + |C| − |AB| − |AC| − |BC| + |ABC|<br/>
                 • Cartesian Product: A × B = {(a, b) : a ∈ A and b ∈ B},  |A × B| = |A| · |B|,  A × B ≠ B × A
@@ -1509,7 +1509,7 @@
 
               <div class="sub-box">
                 <strong>1) قوانين دي مورغان <span class="en-tag" dir="ltr">De Morgan</span></strong>
-                <div class="eq-box" dir="ltr">(A ∪ B)' = A' ∩ B'        (A ∩ B)' = A' ∪ B'</div>
+                <div class="eq-box" dir="ltr">(A ∪ B)' = A' ∩ B'<br/>(A ∩ B)' = A' ∪ B'</div>
                 <p><strong>بتقول إيه؟</strong> مكملة الاتحاد بتساوي تقاطع المكملتين، ومكملة التقاطع بتساوي اتحاد المكملتين. يعني القوس اللي جواه «أو» بيتحول «و»، والعكس.</p>
                 <p><strong>ليه صح؟</strong> خد عنصر <span class="m" dir="ltr">x</span> بره <span class="m" dir="ltr">A ∪ B</span>. معناها إنه مش في <span class="m" dir="ltr">A</span> ومش في <span class="m" dir="ltr">B</span> في نفس الوقت — ونفي «أو» هو «و» مش «أو». بالخطوات (كراسة المحاضرة صفحة 3): <span class="m" dir="ltr">x ∈ (A ∪ B)' ⇒ x ∉ A ∪ B ⇒ x ∉ A and x ∉ B ⇒ x ∈ A' and x ∈ B' ⇒ x ∈ A' ∩ B'</span>. ونفس الشيء في الاتجاه التاني: <span class="m" dir="ltr">x ∈ A' ∩ B' ⇒ x ∉ A and x ∉ B ⇒ x ∉ A ∪ B ⇒ x ∈ (A ∪ B)'</span>. وللقانون التاني: <span class="m" dir="ltr">x ∈ (AB)' ⇒ x ∉ AB ⇒ x ∉ A or x ∉ B ⇒ x ∈ A' or x ∈ B' ⇒ x ∈ A' ∪ B'</span>.</p>
                 <p><strong>امتى تستخدمه؟</strong> أول ما تشوف مكملة قوس جواه اتحاد أو تقاطع، أو لما تحب تبسّط تعبير طويل فيه شرطات.</p>
@@ -1519,7 +1519,7 @@
 
               <div class="sub-box">
                 <strong>2) قوانين التوزيع <span class="en-tag" dir="ltr">Distributive</span></strong>
-                <div class="eq-box" dir="ltr">A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C)        A ∪ (B ∩ C) = (A ∪ B) ∩ (A ∪ C)</div>
+                <div class="eq-box" dir="ltr">A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C)<br/>A ∪ (B ∩ C) = (A ∪ B) ∩ (A ∪ C)</div>
                 <p><strong>بتقول إيه؟</strong> لو عندك مجموعة واحدة بتتقاطع مع اتحاد، أو بتتحد مع تقاطع، ينفع توزّعها على القوسين وتفضل العملية الكبيرة زي ما هي (∩ تفضل ∩، و ∪ تفضل ∪).</p>
                 <p><strong>ليه صح؟</strong> خد عنصر في <span class="m" dir="ltr">A ∩ (B ∪ C)</span>: لازم يكون في <span class="m" dir="ltr">A</span>، وكمان في <span class="m" dir="ltr">B</span> أو في <span class="m" dir="ltr">C</span>. يبقى يا إما (في A و B)، يا إما (في A و C). وده بالظبط <span class="m" dir="ltr">(A ∩ B) ∪ (A ∩ C)</span>. نفس فكرة <span class="m" dir="ltr">a(b + c) = ab + ac</span> في الجبر، بس بـ ∩ و ∪ بدل الضرب والجمع.</p>
                 <p><strong>امتى تستخدمه؟</strong> لما تحب تفك قوس أو تجمع تعبيرين، أو لما تحل سؤال «أي المتطابقات دي صح».</p>
@@ -1549,7 +1549,7 @@
 
               <div class="sub-box">
                 <strong>5) الضرب الديكارتي <span class="en-tag" dir="ltr">Cartesian Product</span></strong>
-                <div class="eq-box" dir="ltr">A × B = {(a, b) : a ∈ A and b ∈ B}      |A × B| = |A| · |B|      A × B ≠ B × A</div>
+                <div class="eq-box" dir="ltr">A × B = {(a, b) : a ∈ A and b ∈ B}<br/>|A × B| = |A| · |B|<br/>A × B ≠ B × A</div>
                 <p><strong>بتقول إيه؟</strong> <span class="m" dir="ltr">A × B</span> هي مجموعة كل الأزواج المرتبة اللي أول عنصر فيها من <span class="m" dir="ltr">A</span> وتاني عنصر من <span class="m" dir="ltr">B</span>. «مرتبة» يعني الترتيب مهم: <span class="m" dir="ltr">(a, b)</span> مش نفس <span class="m" dir="ltr">(b, a)</span>.</p>
                 <p><strong>ليه <span class="m" dir="ltr">|A × B| = |A| · |B|</span>؟</strong> لأنك لكل عنصر من عناصر <span class="m" dir="ltr">A</span> عندك <span class="m" dir="ltr">|B|</span> اختيارات للعنصر التاني، فبتضرب. ده نفس مبدأ العد في كراسة المحاضرة: <span class="m" dir="ltr">|A| = 3</span> و <span class="m" dir="ltr">|B| = 2</span> فـ <span class="m" dir="ltr">|A × B| = 6 = 3 × 2</span>.</p>
                 <p><strong>ليه <span class="m" dir="ltr">A × B ≠ B × A</span>؟</strong> لأن الزوج المرتب بيتقلب: <span class="m" dir="ltr">(1, x)</span> مش <span class="m" dir="ltr">(x, 1)</span>. ومش بيتساووا إلا لو <span class="m" dir="ltr">A = B</span> أو واحدة منهم فاضية، وبرضه <span class="m" dir="ltr">A × ∅ = ∅</span> و <span class="m" dir="ltr">∅ × A = ∅</span> لأن مفيش عنصر تعمله زوج.</p>
@@ -1707,9 +1707,9 @@
               <h3>3. المنقول <span class="m" dir="ltr">Aᵀ</span> والمعكوس <span class="m" dir="ltr">A⁻¹</span></h3>
               <p><strong>المنقول <span class="en-tag" dir="ltr">Transpose</span>:</strong> بنقلب الصفوف أعمدة والأعمدة صفوف، فلو <span class="m" dir="ltr">A</span> حجمها <span class="m" dir="ltr">m × n</span> يبقى <span class="m" dir="ltr">Aᵀ</span> حجمها <span class="m" dir="ltr">n × m</span>. والمصفوفة تكون متماثلة <span class="en-tag" dir="ltr">Symmetric</span> لو <span class="m" dir="ltr">Aᵀ = A</span>.</p>
               <div class="eq-box" dir="ltr">
-                • Transpose laws: (Aᵀ)ᵀ = A  |  (A ± B)ᵀ = Aᵀ ± Bᵀ  |  (kA)ᵀ = kAᵀ  |  (AB)ᵀ = BᵀAᵀ<br/>
+                • Transpose laws: (Aᵀ)ᵀ = A<br/>(A ± B)ᵀ = Aᵀ ± Bᵀ<br/>(kA)ᵀ = kAᵀ<br/>(AB)ᵀ = BᵀAᵀ<br/>
                 • 2×2 Inverse: If A = <span class="mat" style="grid-template-columns:repeat(2,auto)"><span>a</span><span>b</span><span>c</span><span>d</span></span> and det(A) = ad − bc ≠ 0, then A⁻¹ = <span class="frac"><span class="num">1</span><span class="den">ad − bc</span></span> <span class="mat" style="grid-template-columns:repeat(2,auto)"><span>d</span><span>−b</span><span>−c</span><span>a</span></span><br/>
-                • Inverse laws: (A⁻¹)⁻¹ = A  |  (kA)⁻¹ = (1/k)A⁻¹  |  (AB)⁻¹ = B⁻¹A⁻¹  |  AX = B ⇒ X = A⁻¹B
+                • Inverse laws: (A⁻¹)⁻¹ = A<br/>(kA)⁻¹ = (1/k)A⁻¹<br/>(AB)⁻¹ = B⁻¹A⁻¹<br/>AX = B ⇒ X = A⁻¹B
               </div>
               <p>الصندوق ده فيه كل قواعد المنقول والمعكوس. تحت: كل قاعدة معناها إيه، وليه صح، والغلطة اللي بتتكرر فيها — ومعاهم حاجة مهمة لازم تسبق المعكوس كله: المحدد.</p>
 
@@ -1724,7 +1724,7 @@
 
               <div class="sub-box">
                 <strong>1) المنقول <span class="en-tag" dir="ltr">Transpose</span> <span class="m" dir="ltr">Aᵀ</span> وقواعده</strong>
-                <div class="eq-box" dir="ltr">(Aᵀ)ᵀ = A   |   (A ± B)ᵀ = Aᵀ ± Bᵀ   |   (kA)ᵀ = kAᵀ   |   (AB)ᵀ = BᵀAᵀ</div>
+                <div class="eq-box" dir="ltr">(Aᵀ)ᵀ = A<br/>(A ± B)ᵀ = Aᵀ ± Bᵀ<br/>(kA)ᵀ = kAᵀ<br/>(AB)ᵀ = BᵀAᵀ</div>
                 <p><strong>المنقول إيه؟</strong> بتقلب الصفوف أعمدة والأعمدة صفوف، يعني العنصر اللي كان في الصف <span class="m" dir="ltr">i</span> والعمود <span class="m" dir="ltr">j</span> يروح الصف <span class="m" dir="ltr">j</span> والعمود <span class="m" dir="ltr">i</span>. فلو <span class="m" dir="ltr">A</span> حجمها <span class="m" dir="ltr">m × n</span> تبقى <span class="m" dir="ltr">Aᵀ</span> حجمها <span class="m" dir="ltr">n × m</span>.</p>
                 <p><strong>ليه <span class="m" dir="ltr">(Aᵀ)ᵀ = A</span>؟</strong> لأنك بتقلب مرتين، فبترجع لنفس المكان. وليه <span class="m" dir="ltr">(A ± B)ᵀ = Aᵀ ± Bᵀ</span>؟ لأن الجمع بيتم خانة بخانة، والقلب بيمشي على الخانات بنفس الترتيب، فالترتيب مش بيفرق (الكراسة صفحة 9 بتعملها بالرموز). وليه <span class="m" dir="ltr">(kA)ᵀ = kAᵀ</span>؟ لأن الثابت <span class="m" dir="ltr">k</span> مضروب في كل خانة، والقلب مش بيغير القيمة.</p>
                 <p><strong>وليه <span class="m" dir="ltr">(AB)ᵀ = BᵀAᵀ</span> بالعكس؟</strong> ده أهم واحد فيهم. السبب الأول: بالحجم. لو <span class="m" dir="ltr">A<sub>3×2</sub></span> و <span class="m" dir="ltr">B<sub>2×4</sub></span>، فـ <span class="m" dir="ltr">AB</span> حجمها <span class="m" dir="ltr">3×4</span> ومنقولها لازم يبقى <span class="m" dir="ltr">4×3</span>. و<span class="m" dir="ltr">BᵀAᵀ</span> = <span class="m" dir="ltr">(4×2)(2×3)</span> = <span class="m" dir="ltr">4×3</span> ✓، أما <span class="m" dir="ltr">AᵀBᵀ</span> = <span class="m" dir="ltr">(2×3)(4×2)</span> فالنص 3 ≠ 4 يعني غير معرّف أصلاً. والسبب التاني: الخانة اللي في الناتج بتتجمع من ضرب صف في عمود، ولما تقلب الاتنين، الصف اللي كان في الأولى بيبقى عمود، فلازم يضرب في اللي جاي من التانية بترتيب مقلوب.</p>
@@ -1744,7 +1744,7 @@
 
               <div class="sub-box">
                 <strong>3) قواعد المعكوس وحل <span class="m" dir="ltr">AX = B</span></strong>
-                <div class="eq-box" dir="ltr">(A⁻¹)⁻¹ = A   |   (kA)⁻¹ = (1/k)A⁻¹   |   (AB)⁻¹ = B⁻¹A⁻¹   |   AX = B ⇒ X = A⁻¹B</div>
+                <div class="eq-box" dir="ltr">(A⁻¹)⁻¹ = A<br/>(kA)⁻¹ = (1/k)A⁻¹<br/>(AB)⁻¹ = B⁻¹A⁻¹<br/>AX = B ⇒ X = A⁻¹B</div>
                 <p><strong>ليه <span class="m" dir="ltr">(A⁻¹)⁻¹ = A</span>؟</strong> لأن المعكوس بيشيل المعكوس: لو <span class="m" dir="ltr">B = A⁻¹</span> يبقى <span class="m" dir="ltr">AB = I</span>، وده نفسه معناه إن <span class="m" dir="ltr">A = B⁻¹</span>.</p>
                 <p><strong>ليه <span class="m" dir="ltr">(kA)⁻¹ = (1/k)A⁻¹</span>؟</strong> اضرب وتأكد: <span class="m" dir="ltr">(kA)((1/k)A⁻¹) = (k × 1/k)(AA⁻¹) = 1 × I = I</span>. الكراسة صفحة 11 كاتبة الضرب ده بالحرف. يعني الثابت بيتقلب مقلوب، مش بيفضل زي ما هو.</p>
                 <p><strong>ليه <span class="m" dir="ltr">(AB)⁻¹ = B⁻¹A⁻¹</span>؟</strong> برضه بالتحقق: <span class="m" dir="ltr">(AB)(B⁻¹A⁻¹) = A(BB⁻¹)A⁻¹ = AIA⁻¹ = AA⁻¹ = I</span>، والخطوة اللي بتخلي ده ممكن هي الدمج <span class="m" dir="ltr">(AB)C = A(BC)</span>. لاحظ إن الترتيب بيتقلب، ولو مش متأكد جرب <span class="m" dir="ltr">A⁻¹B⁻¹</span> هتلاقيها مش بتوصل لـ <span class="m" dir="ltr">I</span> في العموم.</p>
@@ -1897,7 +1897,7 @@
               <h3>1. الوحدة التخيلية <span class="m" dir="ltr">i</span> وقواها</h3>
               <p>المعادلة <span class="m" dir="ltr">x² + 1 = 0</span> يعني <span class="m" dir="ltr">x² = −1</span> ملهاش حل في الأعداد الحقيقية. فعرفنا العدد التخيلي <span class="m" dir="ltr">i = √(−1)</span> بحيث <span class="m" dir="ltr">i² = −1</span>.</p>
               <div class="eq-box" dir="ltr">
-                • Cycle of powers:  i¹ = i  |  i² = −1  |  i³ = −i  |  i⁴ = 1  (repeats every 4!)<br/>
+                • Cycle of powers:  i¹ = i<br/>i² = −1<br/>i³ = −i<br/>i⁴ = 1  (repeats every 4!)<br/>
                 • To simplify iⁿ: divide n by 4 and use the remainder (0 → 1, 1 → i, 2 → −1, 3 → −i).
               </div>
               <div class="sub-box">
