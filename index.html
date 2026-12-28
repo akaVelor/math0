@@ -1176,8 +1176,21 @@
       }
       .topbar-controls {
         width: 100%;
-        justify-content: space-between;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6px;
+        align-items: stretch;
       }
+      .topbar-controls > * { width: 100%; min-width: 0; }
+      .topbar-controls .btn {
+        padding: 6px 8px;
+        font-size: 0.74rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .font-group { display: flex; }
+      .font-group > button { flex: 1 1 auto; }
     }
 
     /* =========================================================
