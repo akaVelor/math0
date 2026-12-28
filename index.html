@@ -744,6 +744,21 @@
       text-align: center;
     }
 
+    /* mobile: keep tables readable by scrolling instead of squeezing columns */
+    .table-scroll {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 12px 0;
+      padding-bottom: 2px;
+    }
+    .table-scroll > table { margin: 0; }
+    @media (max-width: 639px) {
+      .data-table { min-width: 620px; }
+      .sign-table { min-width: 460px; }
+      .rel-table { min-width: 340px; }
+      .table-scroll { margin-inline: -6px; padding-inline: 6px; }
+    }
+
     .rel-table th {
       background: var(--bg-surface-2);
     }
@@ -1488,7 +1503,7 @@
           <!-- Professor's Conventions -->
           <div class="card">
             <h3>الرموز والاتفاقيات المستخدمة في المنهج</h3>
-            <p>قبل ما تبدأ تذاكر أو تحل، راجع الجدول ده كويس لأن دي الطريقة اللي الدكتور بيكتب بيها الرموز في المحاضرات وبنك الأسئلة والامتحان:</p>
+            <p>قبل ما تبدأ تذاكر أو تحل، راجع الجدول ده كويس لأن دي الطريقة اللي هتكتب بيها الرموز في الامتحان:</p>
             <div class="table-wrap">
             <table class="data-table">
               <thead>
@@ -1512,7 +1527,7 @@
                 <tr>
                   <td>مكملة المجموعة</td>
                   <td><span class="m" dir="ltr">A'</span></td>
-                  <td>الشرطة فوق الحرف تعني المكملة. وقد تظهر أحياناً في بعض المحاضرات بشكل <span class="m" dir="ltr">Aᶜ</span> أو <span class="m" dir="ltr"><span class="over">A</span></span> (زي تاسك د. شريف).</td>
+                  <td>الشرطة فوق الحرف تعني المكملة. وقد تظهر أحياناً بالشكل <span class="m" dir="ltr">Aᶜ</span> أو <span class="m" dir="ltr"><span class="over">A</span></span>.</td>
                 </tr>
                 <tr>
                   <td>اختصار التقاطع</td>
@@ -4600,5 +4615,21 @@
       initApp();
     }
   </script>
+
+<script>
+(function(){
+  function wrapTables(){
+    document.querySelectorAll('table.data-table, table.sign-table, table.rel-table').forEach(function(t){
+      if (t.parentElement && t.parentElement.classList.contains('table-scroll')) return;
+      var w=document.createElement('div');
+      w.className='table-scroll';
+      t.parentNode.insertBefore(w,t);
+      w.appendChild(t);
+    });
+  }
+  if (document.readyState==='loading') document.addEventListener('DOMContentLoaded',wrapTables);
+  else wrapTables();
+})();
+</script>
 </body>
 </html>
