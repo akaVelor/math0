@@ -4753,7 +4753,9 @@
         if (seg.t === 'fx') { cur.push(seg); return; }
         const pieces = seg.h.split(/(?<=[،؛؟!.])\s+/);
         pieces.forEach((piece, k) => {
-          if (piece.trim()) cur.push({ t: 'ar', h: piece });
+          // keep the whitespace the split consumed, so merged lines do not run
+          // the next word straight into the comma
+          if (piece.trim()) cur.push({ t: 'ar', h: piece + (k < pieces.length - 1 ? ' ' : '') });
           if (k < pieces.length - 1) flush();
         });
       });
