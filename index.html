@@ -1410,7 +1410,7 @@
         </div>
         <div class="prog-bar"><div class="prog-fill" id="side-bar" style="width:0%"></div></div>
         <div style="display:flex;justify-content:space-between;color:var(--text-muted);font-size:0.76rem;">
-          <span id="side-solved"><bdi dir="ltr">0 / 125</bdi> محلول</span>
+          <span id="side-solved"><bdi dir="ltr">0 / 155</bdi> محلول</span>
           <span id="side-acc">الدقة<bdi dir="ltr">: 0%</bdi></span>
         </div>
       </div>
@@ -1442,7 +1442,7 @@
         <div class="nav-divider"></div>
         <button class="nav-item" data-sec="exam">
           <span><bdi dir="ltr">6.</bdi> الامتحان الشامل</span>
-          <span class="nav-badge"><bdi dir="ltr">30/50/110</bdi></span>
+          <span class="nav-badge"><bdi dir="ltr">30/50/135</bdi></span>
         </button>
       </nav>
     </aside>
@@ -1457,7 +1457,7 @@
         <section class="section-pane active" id="sec-overview">
           <div class="unit-header">
             <h2>البداية ورموز المنهج</h2>
-            <p>ملخص منظم لمادة <span class="en-tag" dir="ltr">Math 0</span> معاه <bdi dir="ltr">110</bdi> سؤال اختيار من متعدد و <bdi dir="ltr">15</bdi> سؤالاً مقالياً).</p>
+            <p>ملخص منظم لمادة <span class="en-tag" dir="ltr">Math 0</span> معاه <bdi dir="ltr">135</bdi> سؤال اختيار من متعدد و <bdi dir="ltr">20</bdi> سؤالاً مقالياً).</p>
           </div>
 
           <!-- Progress Dashboard -->
@@ -1528,12 +1528,12 @@
         <section class="section-pane" id="sec-unit1">
           <div class="unit-header">
             <h2>الوحدة الأولى: المجموعات <span class="en-tag" dir="ltr">Sets</span></h2>
-            <p>تعريف المجموعة، الانتماء والجزئية، مجموعة القوة، العمليات على المجموعات، قوانين دي مورغان، مبدأ الشمول والاستبعاد، والضرب الديكارتي.</p>
+            <p>تعريف المجموعة، الانتماء والجزئية والمجموعة الخالية، مجموعة القوة، العمليات على المجموعات، قوانين دي مورغان، مبدأ الشمول والاستبعاد، والضرب الديكارتي.</p>
           </div>
 
           <div class="subtabs">
             <button class="btn btn-primary" id="u1-tab-study" onclick="setUnitMode('unit1','study')">الشرح والأمثلة</button>
-            <button class="btn" id="u1-tab-quiz" onclick="setUnitMode('unit1','quiz')">التدريبات التفاعلية <bdi dir="ltr">(24</bdi> سؤال)</button>
+            <button class="btn" id="u1-tab-quiz" onclick="setUnitMode('unit1','quiz')">التدريبات التفاعلية <bdi dir="ltr">(30</bdi> سؤال)</button>
           </div>
 
 
@@ -1653,6 +1653,13 @@
 
             <div class="card">
               <h3><bdi dir="ltr">5.</bdi> العمليات على المجموعات ومخطط فن التفاعلي</h3>
+              <div class="eq-box" dir="ltr">
+                • A ∪ B = {x : x ∈ A or x ∈ B}<br/>
+                • A ∩ B = AB = {x : x ∈ A and x ∈ B}   (A ∩ B = ∅ ⇒ disjoint)<br/>
+                • A − B = A ∩ B' = A − AB   and   A − B ≠ B − A<br/>
+                • A' = U − A   (U = universal set)<br/>
+                • A Δ B = (A − B) ∪ (B − A) = (A ∪ B) − (A ∩ B)
+              </div>
               <p>العمليات الأساسية على المجموعات <span class="m" dir="ltr">A</span> و <span class="m" dir="ltr">B</span> داخل المجموعة الشاملة <span class="m" dir="ltr">U</span>:</p>
               <ul>
                 <li><strong>الاتحاد <span class="m" dir="ltr">A ∪ B</span>:</strong> كل العناصر اللي في <span class="m" dir="ltr">A</span> <strong>أو</strong> في <span class="m" dir="ltr">B</span> (بدون تكرار).</li>
@@ -1706,7 +1713,8 @@
                 • Inclusion-Exclusion (2 sets): |A ∪ B| = |A| + |B| − |A ∩ B|<br/>
                 • Inclusion-Exclusion (3 sets): |A ∪ B ∪ C| = |A| + |B| + |C| − |AB| − |AC| − |BC| + |ABC|<br/>
                 • Cartesian Product: A × B = {(a, b) : a ∈ A and b ∈ B},  |A × B| = |A| · |B|,  A × B ≠ B × A
-              </div>
+              <br/>
+                • Commutative: A ∩ B = B ∩ A , A ∪ B = B ∪ A<br/>                • Double complement: (A')′ = A<br/>                • Indexed families: ⋃ᵢ Aᵢ = A₁ ∪ A₂ ∪ … ∪ Aₙ , ⋂ᵢ Aᵢ = A₁ ∩ A₂ ∩ … ∩ Aₙ<br/>                • Σᵢ xᵢ = x₁ + x₂ + … + xₙ , Πᵢ xᵢ = x₁ · x₂ · … · xₙ , Σ A = A + A + A = 3A<br/>                • Generalised De Morgan: (⋃ᵢ Aᵢ)′ = ⋂ᵢ Aᵢ′ , (⋂ᵢ Aᵢ)′ = ⋃ᵢ Aᵢ′</div>
               <p>القوانين اللي فوق دي هي أدوات الحل كلها، وكل واحد فيهم ليه سبب ومنطق. تحت كل قانون: بيقول إيه بالكلام، وليه صح، وامتى تستخدمه، والغلطة اللي بتتكرر فيه.</p>
 
               <div class="sub-box">
@@ -1751,7 +1759,8 @@
 
               <div class="sub-box">
                 <strong><bdi dir="ltr">5)</bdi> الضرب الديكارتي <span class="en-tag" dir="ltr">Cartesian Product</span></strong>
-                <div class="eq-box" dir="ltr">A × B = {(a, b) : a ∈ A and b ∈ B}<br/>|A × B| = |A| · |B|<br/>A × B ≠ B × A</div>
+                <div class="eq-box" dir="ltr">A × B = {(a, b) : a ∈ A and b ∈ B}<br/>|A × B| = |A| · |B|<br/>A × B ≠ B × A<br/>
+                (a₁, b₁) = (a₂, b₂) ⇔ a₁ = a₂ and b₁ = b₂</div>
                 <p><strong>بتقول إيه؟</strong> <span class="m" dir="ltr">A × B</span> هي مجموعة كل الأزواج المرتبة اللي أول عنصر فيها من <span class="m" dir="ltr">A</span> وتاني عنصر من <span class="m" dir="ltr">B</span>. «مرتبة» يعني الترتيب مهم: <span class="m" dir="ltr">(a, b)</span> مش نفس <span class="m" dir="ltr">(b, a)</span>.</p>
                 <p><strong>ليه <span class="m" dir="ltr">|A × B| = |A| · |B|</span>؟</strong> لأنك لكل عنصر من عناصر <span class="m" dir="ltr">A</span> عندك <span class="m" dir="ltr">|B|</span> اختيارات للعنصر التاني، فبتضرب. ده نفس مبدأ العد: <span class="m" dir="ltr">|A| = 3</span> و <span class="m" dir="ltr">|B| = 2</span> فـ <span class="m" dir="ltr">|A × B| = 6 = 3 × 2</span>.</p>
                 <p><strong>ليه <span class="m" dir="ltr">A × B ≠ B × A</span>؟</strong> لأن الزوج المرتب بيتقلب: <span class="m" dir="ltr">(1, x)</span> مش <span class="m" dir="ltr">(x, 1)</span>. ومش بيتساووا إلا لو <span class="m" dir="ltr">A = B</span> أو واحدة منهم فاضية، وبرضه <span class="m" dir="ltr">A × ∅ = ∅</span> و <span class="m" dir="ltr">∅ × A = ∅</span> لأن مفيش عنصر تعمله زوج.</p>
@@ -1799,12 +1808,12 @@
         <section class="section-pane" id="sec-unit2">
           <div class="unit-header">
             <h2>الوحدة الثانية: العلاقات <span class="en-tag" dir="ltr">Relations</span></h2>
-            <p>تعريف العلاقة، المجال والمجال المقابل والمدى، طرق التمثيل، العلاقة العكسية، وتركيب العلاقات.</p>
+            <p>تعريف العلاقة، المجال والمجال المقابل والمدى، طرق التمثيل، إيجاد المجاهيل، العلاقة العكسية، وتركيب العلاقات.</p>
           </div>
 
           <div class="subtabs">
             <button class="btn btn-primary" id="u2-tab-study" onclick="setUnitMode('unit2','study')">الشرح والأمثلة</button>
-            <button class="btn" id="u2-tab-quiz" onclick="setUnitMode('unit2','quiz')">التدريبات التفاعلية <bdi dir="ltr">(24</bdi> سؤال)</button>
+            <button class="btn" id="u2-tab-quiz" onclick="setUnitMode('unit2','quiz')">التدريبات التفاعلية <bdi dir="ltr">(30</bdi> سؤال)</button>
           </div>
 
           <div id="u2-study">
@@ -1833,12 +1842,22 @@
 
             <div class="card">
               <h3><bdi dir="ltr">2.</bdi> طرق تمثيل العلاقة وجدول الـ <bdi dir="ltr">0</bdi> و <bdi dir="ltr">1</bdi></h3>
+              <div class="eq-box" dir="ltr">
+                • 1 in row a, column b ⇔ (a, b) ∈ R ; 0 ⇔ (a, b) ∉ R<br/>
+                • |R| = number of 1s in the table<br/>
+                • Domain = rows with a 1 , Range = columns with a 1
+              </div>
               <p>بنمثل العلاقة بثلاث طرق: المخطط السهمي (أسهم من <span class="m" dir="ltr">A</span> إلى <span class="m" dir="ltr">B</span>)، الشبكة الإحداثية، أو <strong>جدول العلاقة</strong> بالـ <span class="m" dir="ltr">0</span> و <span class="m" dir="ltr">1</span>:</p>
               <p>في جدول العلاقة: لو الخانة عند الصف <span class="m" dir="ltr">a</span> والعمود <span class="m" dir="ltr">b</span> فيها <span class="m" dir="ltr">1</span> يبقى الزوج <span class="m" dir="ltr">(a, b) ∈ R</span>، ولو فيها <span class="m" dir="ltr">0</span> يبقى مش موجود. إذن عدد أزواج العلاقة <span class="m" dir="ltr">|R|</span> هو ببساطة <strong>عدد الوحايد في الجدول</strong>.</p>
             </div>
 
             <div class="card">
               <h3><bdi dir="ltr">3.</bdi> إيجاد المجاهيل، العلاقة العكسية <span class="m" dir="ltr">R⁻¹</span>، والتركيب <span class="m" dir="ltr">R² = R ∘ R</span></h3>
+              <div class="eq-box" dir="ltr">
+                • R⁻¹ = {(b, a) : (a, b) ∈ R} , Domain(R⁻¹) = Range(R) , Range(R⁻¹) = Domain(R)<br/>
+                • R² = R ∘ R = {(a, c) : ∃ b with (a, b) ∈ R and (b, c) ∈ R}<br/>
+                • (x₀, y₀) ∈ R ⇒ y₀ = rule(x₀) , solve for the unknown
+              </div>
               <ul>
                 <li><strong>العلاقة العكسية <span class="m" dir="ltr">R⁻¹</span>:</strong> بنقلب كل زوج مرتب من <span class="m" dir="ltr">(a, b)</span> إلى <span class="m" dir="ltr">(b, a)</span>. فتصبح علاقة من <span class="m" dir="ltr">B</span> إلى <span class="m" dir="ltr">A</span>، ويكون <span class="m" dir="ltr">Domain(R⁻¹) = Range(R)</span>.</li>
                 <li><strong>تركيب العلاقة مع نفسها <span class="m" dir="ltr">R² = R ∘ R</span>:</strong> دور على "الجسر"! لو لقيت زوج <span class="m" dir="ltr">(a, b) ∈ R</span> وبعده زوج يبدأ بـ <span class="m" dir="ltr">b</span> زي <span class="m" dir="ltr">(b, c) ∈ R</span>، شيل الجسر <span class="m" dir="ltr">b</span> واكتب <span class="m" dir="ltr">(a, c) ∈ R²</span>.</li>
@@ -1876,7 +1895,7 @@
 
           <div class="subtabs">
             <button class="btn btn-primary" id="u3-tab-study" onclick="setUnitMode('unit3','study')">الشرح والأمثلة</button>
-            <button class="btn" id="u3-tab-quiz" onclick="setUnitMode('unit3','quiz')">التدريبات التفاعلية <bdi dir="ltr">(28</bdi> سؤال)</button>
+            <button class="btn" id="u3-tab-quiz" onclick="setUnitMode('unit3','quiz')">التدريبات التفاعلية <bdi dir="ltr">(34</bdi> سؤال)</button>
           </div>
 
           <div id="u3-study">
@@ -1900,6 +1919,12 @@
               <p><strong>ضرب مصفوفتين <span class="m" dir="ltr">A · B</span>:</strong> الشرط الأساسي أن يكون <strong>عدد أعمدة الأولى = عدد صفوف الثانية</strong>:</p>
               <div class="eq-box" dir="ltr">
                 A<sub>(m × r)</sub> · B<sub>(r × n)</sub> = C<sub>(m × n)</sub>   (inner dimensions must match!)
+              </div>
+              <div class="eq-box" dir="ltr">
+                • AB ≠ BA<br/>
+                • AB = O with A ≠ O and B ≠ O   (zero divisors)<br/>
+                • AB = AC with B ≠ C   (no cancellation)<br/>
+                • A⁰ = I , Aⁿ for square matrices only
               </div>
               <div class="sub-box">
                 <strong>القاعدة بالكلام</strong>
@@ -1935,12 +1960,14 @@
                 • Transpose laws: (Aᵀ)ᵀ = A<br/>(A ± B)ᵀ = Aᵀ ± Bᵀ<br/>(kA)ᵀ = kAᵀ<br/>(AB)ᵀ = B<span class="lit">ᵀ</span>A<span class="lit">ᵀ</span><br/>
                 • 2×2 Inverse: If A = <span class="mat" style="grid-template-columns:repeat(2,auto)"><span>a</span><span>b</span><span>c</span><span>d</span></span> and det(A) = ad − bc ≠ 0, then A⁻¹ = <span class="frac"><span class="num">1</span><span class="den">ad − bc</span></span> <span class="mat" style="grid-template-columns:repeat(2,auto)"><span>d</span><span>−b</span><span>−c</span><span>a</span></span><br/>
                 • Inverse laws: (A⁻¹)⁻¹ = A<br/>(kA)⁻¹ = (1/k)A⁻¹<br/>(AB)⁻¹ = B<span class="lit">⁻¹</span>A<span class="lit">⁻¹</span><br/>AX = B ⇒ X = A⁻¹B
-              </div>
+              <br/>
+                A symmetric ⇔ Aᵀ = A   (square matrix only)<br/>
+                (A + B)⁻¹ ≠ A⁻¹ + B⁻¹</div>
               <p>الصندوق ده فيه كل قواعد المنقول والمعكوس. تحت: كل قاعدة معناها إيه، وليه صح، والغلطة اللي بتتكرر فيها — ومعاهم حاجة مهمة لازم تسبق المعكوس كله: المحدد.</p>
 
               <div class="sub-box">
                 <strong>قبل أي حاجة: المحدد <span class="m" dir="ltr">det(A)</span> أو <span class="m" dir="ltr">|A|</span> إيه أصلاً؟</strong>
-                <div class="eq-box" dir="ltr">det(A) = (product of the main diagonal) − (product of the secondary diagonal) = ad − bc</div>
+                <div class="eq-box" dir="ltr">det(A) = (product of the main diagonal) − (product of the secondary diagonal) = ad − bc<br/>                • |AB| = |A| · |B|<br/>                • det(triangular or diagonal) = product of the main diagonal<br/>                • det(I) = 1<br/>                • det(A) = 0 ⇔ singular, no inverse</div>
                 <p><strong>بيتحسب إزاي؟</strong> لمصفوفة <span class="m" dir="ltr">2 × 2</span>: حاصل ضرب القطر الرئيسي ناقص حاصل ضرب القطر الثانوي. يعني لو <span class="m" dir="ltr">A = [[1, 2], [3, 4]]</span> يبقى <span class="m" dir="ltr">det(A) = 1×4 − 2×3 = 4 − 6 = −2</span>.</p>
                 <p><strong>وليه مهم للدرجة دي؟</strong> لأنه هو البوابة: المصفوفة ليها معكوس بس لو كانت مربعة ومحددها مش صفر (<span class="m" dir="ltr">det ≠ 0</span>). لو المحدد صفر، المصفوفة شاذة <span class="en-tag" dir="ltr">singular</span> ومفيش معكوس ليها خالص، مش «معكوس بصفر»، لأ مفيش.</p>
                 <p><strong>خاصيتين بيستخدموا كتير:</strong> محدد حاصل الضرب = حاصل ضرب المحددات <span class="m" dir="ltr">|AB| = |A| · |B|</span>، ومحدد المصفوفة المثلثة أو القطرية = حاصل ضرب عناصر القطر الرئيسي (من غير فك). عشان كده <span class="m" dir="ltr">det(I) = 1</span> دايماً.</p>
@@ -2021,12 +2048,18 @@
 
           <div class="subtabs">
             <button class="btn btn-primary" id="u4-tab-study" onclick="setUnitMode('unit4','study')">الشرح والأمثلة</button>
-            <button class="btn" id="u4-tab-quiz" onclick="setUnitMode('unit4','quiz')">التدريبات التفاعلية <bdi dir="ltr">(32</bdi> سؤال)</button>
+            <button class="btn" id="u4-tab-quiz" onclick="setUnitMode('unit4','quiz')">التدريبات التفاعلية <bdi dir="ltr">(38</bdi> سؤال)</button>
           </div>
 
           <div id="u4-study">
             <div class="card">
               <h3><bdi dir="ltr">1.</bdi> الأعداد النسبية وغير النسبية، وخواص الترتيب</h3>
+              <div class="eq-box" dir="ltr">
+                • a &lt; b ⇔ b − a &gt; 0 ; a ≤ b ⇔ a &lt; b or a = b<br/>
+                • a &lt; b ⇒ 1/a &gt; 1/b   (only if ab &gt; 0 ; if ab &lt; 0 the order stays)<br/>
+                • a &lt; b ⇒ a² &lt; b²   (only if 0 ≤ a and 0 ≤ b)<br/>
+                • a &lt; b &lt; 0 ⇒ a² &gt; b²
+              </div>
               <p>العدد <strong>النسبي <span class="m" dir="ltr">ℚ</span></strong> هو أي عدد يتكتب كسر <span class="m" dir="ltr">p/q</span> (مثل <span class="m" dir="ltr">0.75 = 3/4</span>، <span class="m" dir="ltr">√9 = 3</span>، والكسر العشري الدوري <span class="m" dir="ltr">0.333... = 1/3</span>). أما <strong>غير النسبي</strong> فلا يتكتب كسر (مثل <span class="m" dir="ltr">√7</span> و <span class="m" dir="ltr">π</span>).</p>
               <ul>
                 <li>تعريف الترتيب: <span class="m" dir="ltr">a &lt; b ⇔ b − a &gt; 0</span>.</li>
@@ -2056,7 +2089,8 @@
                 • |x| &gt; a  ⇔  x &lt; −a  or  x &gt; a  ⇔  x ∈ ]−∞, −a[ ∪ ]a, ∞[<br/>
                 • |x − b| ≤ a  ⇔  b − a ≤ x ≤ b + a  ⇔  x ∈ [b − a, b + a]
                 • |x − b| ≥ a  ⇔  x ≤ b − a  or  x ≥ b + a  ⇔  x ∈ ]−∞, b − a] ∪ [b + a, ∞[
-              </div>
+              <br/>
+                • x² ≤ a ⇔ |x| ≤ √a ⇔ −√a ≤ x ≤ √a   (a ≥ 0)<br/>                • x² ≥ a ⇔ |x| ≥ √a ⇔ x ≤ −√a or x ≥ √a</div>
               <p>القواعد دي كلها جاية من تعريف واحد: <span class="m" dir="ltr">|x|</span> هي المسافة من الصفر على خط الأعداد. وبتتعرّف بالحالتين: <span class="m" dir="ltr">|x| = x</span> لو <span class="m" dir="ltr">x ≥ 0</span>، و <span class="m" dir="ltr">|x| = −x</span> لو <span class="m" dir="ltr">x &lt; 0</span>. يعني الناتج عمره ما يبقى سالب.</p>
 
               <div class="sub-box">
@@ -2115,6 +2149,11 @@
 
             <div class="card">
               <h3><bdi dir="ltr">4.</bdi> المتباينات التربيعية والكسرية بجدول الإشارة <span class="en-tag" dir="ltr">Sign Table</span></h3>
+              <div class="eq-box" dir="ltr">
+                • Steps: all terms to one side → factor numerator and denominator → critical points on the number line → sign per interval → keep the intervals asked for (zeros of the denominator are always open)<br/>
+                • 1/|x − 2| &lt; 1/|x − 3| ⇔ |x − 3| &lt; |x − 2| ⇔ (x − 3)² &lt; (x − 2)² ⇒ x &gt; 5/2 with x ≠ 2, 3<br/>
+                • 1/(x − 2) &lt; 1/(x − 3) ⇔ −1/((x − 2)(x − 3)) &lt; 0 ⇔ (x − 2)(x − 3) &gt; 0 ⇔ x ∈ ]−∞, 2[ ∪ ]3, ∞[
+              </div>
               <p>لحل أي متباينة تربيعية (مثل <span class="m" dir="ltr">x² + x − 6 &lt; 0</span>) أو كسرية (مثل <span class="m" dir="ltr">1/x &lt; 1/4</span>):</p>
               <ol>
                 <li>صفّر الطرف اليمين (انقل كل حاجة ناحية الشمال، ولو في كسور وحّد المقامات).</li>
@@ -2202,7 +2241,7 @@
 
           <div class="subtabs">
             <button class="btn btn-primary" id="u5-tab-study" onclick="setUnitMode('unit5','study')">الشرح والأمثلة</button>
-            <button class="btn" id="u5-tab-quiz" onclick="setUnitMode('unit5','quiz')">التدريبات التفاعلية <bdi dir="ltr">(17</bdi> سؤال)</button>
+            <button class="btn" id="u5-tab-quiz" onclick="setUnitMode('unit5','quiz')">التدريبات التفاعلية <bdi dir="ltr">(23</bdi> سؤال)</button>
           </div>
 
           <div id="u5-study">
@@ -2212,7 +2251,8 @@
               <div class="eq-box" dir="ltr">
                 • Cycle of powers:  i¹ = i<br/>i² = −1<br/>i³ = −i<br/>i⁴ = 1  (repeats every 4!)<br/>
                 • To simplify iⁿ: divide n by 4 and use the remainder (0 → 1, 1 → i, 2 → −1, 3 → −i).
-              </div>
+              <br/>
+                • Negative exponent: i⁻ⁿ = 1/iⁿ   (n &gt; 0)</div>
               <div class="sub-box">
                 <strong>الدورة دي جاية منين؟</strong>
                 <p style="margin-top:6px;">من تعريف <span class="m" dir="ltr">i = √(−1)</span> يعني <span class="m" dir="ltr">i² = −1</span>. وبعد كده كل قوة بتتحسب بالضرب في <span class="m" dir="ltr">i</span> مرة زيادة، وده بالحرف: <span class="m" dir="ltr">i³ = i² · i = −1 · i = −i</span>، و <span class="m" dir="ltr">i⁴ = i² · i² = (−1)(−1) = 1</span>، و <span class="m" dir="ltr">i⁵ = i⁴ · i = 1 · i = i</span>، و <span class="m" dir="ltr">i⁶ = i⁴ · i² = −1</span>، و <span class="m" dir="ltr">i⁷ = i⁴ · i³ = −i</span>، و <span class="m" dir="ltr">i⁸ = (i⁴)² = 1</span>.</p>
@@ -2230,6 +2270,12 @@
 
             <div class="card">
               <h3><bdi dir="ltr">2.</bdi> الصورة الجبرية والعمليات الأربع والمرافق</h3>
+              <div class="eq-box" dir="ltr">
+                • z = a + bi , Re(z) = a , Im(z) = b<br/>
+                • z̄ = a − bi , z · z̄ = a² + b² = |z|²<br/>
+                • z₁ / z₂ = (z₁ · z̄₂) / (z₂ · z̄₂)   (z₂ ≠ 0)<br/>
+                • |z| = √(a² + b²) , Argand point (a, b)
+              </div>
               <p>أي عدد مركب يُكتب <span class="m" dir="ltr">z = a + bi</span> حيث <span class="m" dir="ltr">Re(z) = a</span> (الجزء الحقيقي) و <span class="m" dir="ltr">Im(z) = b</span> (الجزء التخيلي — الرقم <strong>بدون</strong> حرف <span class="m" dir="ltr">i</span>).</p>
               <ul>
                 <li><strong>الجمع والطرح:</strong> نجمع الحقيقي مع الحقيقي والتخيلي مع التخيلي.</li>
@@ -2272,8 +2318,8 @@
                 <div style="font-weight:800;font-size:1rem;">امتحان كبير <bdi dir="ltr">(50</bdi> سؤال)</div>
                 <div style="font-size:0.84rem;color:var(--text-muted);margin-top:4px;"><bdi dir="ltr">75</bdi> دقيقة • شامل MCQ ومقالي</div>
               </button>
-              <button class="sub-box" id="ex-opt-110" onclick="selectExamMode(110, 120)" style="cursor:pointer;text-align:right;border:2px solid var(--border);">
-                <div style="font-weight:800;font-size:1rem;">بنك الأسئلة الكامل <bdi dir="ltr">(110</bdi> سؤال)</div>
+              <button class="sub-box" id="ex-opt-135" onclick="selectExamMode(135, 120)" style="cursor:pointer;text-align:right;border:2px solid var(--border);">
+                <div style="font-weight:800;font-size:1rem;">بنك الأسئلة الكامل <bdi dir="ltr">(135</bdi> سؤال)</div>
                 <div style="font-size:0.84rem;color:var(--text-muted);margin-top:4px;"><bdi dir="ltr">120</bdi> دقيقة • كل أسئلة المنهج</div>
               </button>
             </div>
@@ -2371,10 +2417,10 @@
     }
 
     // =========================================================================
-    // COMPLETE 125-QUESTION BANK (ALL 110 VERBATIM MCQs + 15 SELECTIVE ESSAYS)
+    // COMPLETE 155-ITEM BANK (135 MCQs + 20 ESSAYS)
     // =========================================================================
     const QUESTIONS = [
-      // ==================== UNIT 1: SETS (Q1–Q21 + E1–E3) ====================
+      // ==================== UNIT 1: SETS (Q1–Q21, Q111–Q115 + E1–E3, E16) ====================
       { id:'Q1', unit:'unit1', type:'mcq', src:'Question Bank · Q1',
         stem:'A = {1, 2, 3, 4}. How many elements does the power set P(A) have?',
         ar:'المجموعة A = {1, 2, 3, 4}. كم عدد عناصر مجموعة القوة P(A)؟',
@@ -2522,6 +2568,36 @@
         opts:['6', '12', '36', '64'], ans:3,
         exp:['خطأ: 6 هو |A × B| وليس |P(A × B)|.', 'خطأ: ضربت 6 × 2.', 'خطأ: 6² = 36، لكن القانون 2ⁿ.', 'صحيح: |A × B| = 3 × 2 = 6، إذن |P(A × B)| = 2⁶ = 64.']
       },
+      { id:'Q111', unit:'unit1', type:'mcq', src:'Question Bank · Q111',
+        stem:"U = {1, 2, 3, 4, 5, 6, 7}, A = {1, 2, 3, 5} and B = {2, 3, 4}. Which statement is correct?",
+        ar:"إذا كانت U = {1, 2, 3, 4, 5, 6, 7} و A = {1, 2, 3, 5} و B = {2, 3, 4}، فأي عبارة صحيحة؟",
+        vocab:[["A − B","الفرق بين مجموعتين"],["complement","المكملة"]],
+        opts:["A − B = {1, 5} and A' = {4, 6, 7}","A − B = {1, 5} and A Δ B = {1, 4}","A − B = {4} and A' = {4, 6, 7}","A ∩ B' = {1, 4, 5}"], ans:0,
+        exp:["صحيح: A − B هي العناصر اللي في A ومش في B = {1, 5}، والمكملة A' = U − A = {4, 6, 7}.","خطأ: A − B صح، لكن A Δ B = (A − B) ∪ (B − A) = {1, 5} ∪ {4} = {1, 4, 5}؛ سقطت 5 من الحل.","خطأ: {4} هي B − A مش A − B؛ الفرق مش إبدالي: A − B ≠ B − A.","خطأ: A ∩ B' = A − B = {1, 5} بس؛ 4 مش في A أصلاً فمستحيل تدخل في A ∩ B'."] },
+      { id:'Q112', unit:'unit1', type:'mcq', src:'Question Bank · Q112',
+        stem:"A = {1, 2, 4} and B = {2, 4, 6}. Which statement is correct?",
+        ar:"إذا كانت A = {1, 2, 4} و B = {2, 4, 6}، فأي عبارة صحيحة؟",
+        vocab:[["symmetric difference","الفرق المتماثل"]],
+        opts:["A Δ B = {1, 6} = (A ∪ B) − (A ∩ B)","A Δ B = {2, 4}","A Δ B = {1, 2, 4, 6}","A Δ B = {1}"], ans:0,
+        exp:["صحيح: A Δ B = (A − B) ∪ (B − A) = {1} ∪ {6} = {1, 6}، وبرضه = (A ∪ B) − (A ∩ B).","خطأ: {2, 4} هي التقاطع A ∩ B، والفرق المتماثل بيستبعد المشترك مش بياخده.","خطأ: {1, 2, 4, 6} هي الاتحاد A ∪ B؛ الفرق المتماثل بيشيل التقاطع من الاتحاد.","خطأ: {1} هي A − B بس؛ الفرق المتماثل بيضم كمان B − A = {6}."] },
+      { id:'Q113', unit:'unit1', type:'mcq', src:'Question Bank · Q113',
+        stem:"A₁ = {1, 2}, A₂ = {2, 3}, A₃ = {3, 4} and U = {1, 2, 3, 4, 5}. Which statement is correct?",
+        ar:"إذا كانت A₁ = {1, 2} و A₂ = {2, 3} و A₃ = {3, 4} و U = {1, 2, 3, 4, 5}، فأي عبارة صحيحة؟",
+        vocab:[["indexed union","الاتحاد المعمّم"],["De Morgan","دي مورجان المعمّمة"]],
+        opts:["(⋃ᵢ Aᵢ)' = ⋂ᵢ Aᵢ' = {5}","⋃ᵢ Aᵢ' = {5}","(⋂ᵢ Aᵢ)' = {1, 2, 3, 4}","⋂ᵢ Aᵢ' = ∅"], ans:0,
+        exp:["صحيح: ⋃ᵢ Aᵢ = {1, 2, 3, 4} فمكملته {5}؛ والمكملات {3,4,5} و {1,4,5} و {1,2,5}، وتقاطعهم {5}. الطرفين متساويين.","خطأ: ⋃ᵢ Aᵢ' = اتحاد المكملات = {1, 2, 3, 4, 5} = U، مش {5}؛ ده بالظبط الفرق بين القانون والغلطة الشائعة فيه.","خطأ: ⋂ᵢ Aᵢ = ∅ لأن مفيش عنصر مشترك في التلاتة، فمكملته المجموعة الشاملة {1, 2, 3, 4, 5}، مش {1, 2, 3, 4}.","خطأ: تقاطع المكملات مش خالي؛ 5 موجودة في كل مكملة لأنها مش في أي Aᵢ."] },
+      { id:'Q114', unit:'unit1', type:'mcq', src:'Question Bank · Q114',
+        stem:"Which pair of statements is true for all sets A, B and C?",
+        ar:"أي زوج من العبارات صحيح لكل المجموعات A و B و C؟",
+        vocab:[["identities","المتطابقات"]],
+        opts:["(A')' = A, and A ∪ B = B ∪ A","(A')' = A, and (A ∩ B)' = A' ∩ B'","(A ∪ B)' = A' ∪ B', and A ∩ A' = A","A ∪ (B ∩ C) = (A ∪ B) ∩ C"], ans:0,
+        exp:["صحيح: المكملة مرتين بترجع للمجموعة الأصلية، وترتيب المجموعتين مش بيفرق في الاتحاد.","خطأ: الجزء الأول صح، لكن (A ∩ B)' = A' ∪ B' مش A' ∩ B' — لازم تتقلب العملية.","خطأ: الاتنين غلط؛ مكملة الاتحاد = تقاطع المكملات، و A ∩ A' = ∅ مش A.","خطأ: ده توزيع ناقص؛ الصح A ∪ (B ∩ C) = (A ∪ B) ∩ (A ∪ C)، و C لازم تاخد A معاها."] },
+      { id:'Q115', unit:'unit1', type:'mcq', src:'Question Bank · Q115',
+        stem:"If (2a − 1, b + 4) = (7, 3b), what is a + b?",
+        ar:"إذا كان (2a − 1, b + 4) = (7, 3b)، فما قيمة a + b؟",
+        vocab:[["ordered pair","الزوج المرتب"]],
+        opts:["6","7","5","9"], ans:0,
+        exp:["صحيح: من الخانة الأولى 2a − 1 = 7 ⇒ a = 4، ومن التانية b + 4 = 3b ⇒ b = 2، فـ a + b = 6.","خطأ: 7 ناتجة من a = 3 (نسيت تقسم 8 على 2) و b = 4 (وقفت عند 4 = 2b من غير قسمة).","خطأ: 5 ناتجة من a = 3 بس؛ a = 4 لأن 2a = 8.","خطأ: 9 ناتجة من جمع 4 + 5، و b = 2 مش 5 (من b + 4 = 3b ⇒ 2b = 4)."] },
       { id:'E1', unit:'unit1', type:'essay', src:'Question Bank · E1',
         stem:'Prove that (A ∪ B)\' = A\' ∩ B\'. Select the most rigorous mathematical proof:',
         ar:'أثبت قانون دي مورغان (A ∪ B)\' = A\' ∩ B\'. اختر البرهان الرياضي الأدق:',
@@ -2543,8 +2619,14 @@
         opts:["|B| = 4 because there are four numbers written inside the braces. Also {1} ⊂ B, {2} ∈ B, {{1, 2}} ∈ B, and ∅ ∈ B, since the empty set is written inside every set.", '|B| = 3 (the elements are {1}, 2, and {1, 2}). Therefore {1} ∈ B, {2} ⊂ B (since 2 ∈ B), {{1, 2}} ⊂ B (since {1, 2} ∈ B), and ∅ ⊂ B (empty set is a subset of every set).', "|B| = 3. Since {1} is written with braces it is a subset, so {1} ⊂ B; and since 2 is written without braces it is an element, so {2} ∈ B; and ∅ ⊂ B because it sits inside the braces.", "|B| = 2 because {1} and 2 are already inside {1, 2}, so the repeated parts are removed and the set keeps only two elements, with {1} ∈ B and 2 ∈ B and nothing else counted."], ans:1,
         exp:["خطأ: عدّيت الأرقام اللي جوه الأقواس وخلطت بين ∈ و ⊂.", 'صحيح: تفريق دقيق بين العنصر والمجموعة الجزئية.', "خطأ: {1} مكتوبة كعنصر جوه B فتاخد ∈، و {2} مجموعة جزئية فتاخد ⊂، والعكس هنا.", "خطأ: {1} و 2 و {1, 2} تلاتة عناصر مختلفة، مفيش تكرار يتشال."]
       },
+      { id:'E16', unit:'unit1', type:'essay', src:'Question Bank · E16',
+        stem:"A₁ = {1, 2}, A₂ = {2, 3}, A₃ = {3, 4} in U = {1, 2, 3, 4, 5}. Verify the generalised De Morgan law (⋃ᵢ Aᵢ)′ = ⋂ᵢ Aᵢ′ step by step:",
+        ar:"إذا كانت A₁ = {1, 2} و A₂ = {2, 3} و A₃ = {3, 4} داخل U = {1, 2, 3, 4, 5}، تحقق من قانون دي مورجان المعمّم خطوة بخطوة:",
+        vocab:[["indexed families","العائلات المفهرسة"],["De Morgan","دي مورجان"]],
+        opts:["⋃ᵢ Aᵢ = {1, 2, 3, 4}, so (⋃ᵢ Aᵢ)′ = {5}; and Aᵢ′ = {3, 4, 5}, {1, 4, 5}, {1, 2, 5}, whose intersection is {5}. The two sides are equal.","⋃ᵢ Aᵢ = {1, 2, 3, 4}, so (⋃ᵢ Aᵢ)′ = {5}; and ⋃ᵢ Aᵢ′ = {5}, so the law reads (⋃ᵢ Aᵢ)′ = ⋃ᵢ Aᵢ′.","⋂ᵢ Aᵢ = {2, 3}, so (⋂ᵢ Aᵢ)′ = {1, 4, 5}; this equals ⋂ᵢ Aᵢ′, which proves the law.","The law cannot be checked on three sets; it only holds for two sets."], ans:0,
+        exp:["صحيح: الاتحاد {1,2,3,4} فمكملته {5}، وتقاطع المكملات التلاتة {5} برضه — الطرفين متساويين.","خطأ: ⋃ᵢ Aᵢ′ = {1,2,3,4,5} = U مش {5}؛ ده الفرق بين الاتحاد والتقاطع في القانون.","خطأ: دي القانون التاني (⋂ᵢ Aᵢ)′ = ⋃ᵢ Aᵢ′، ومش المطلوب هنا؛ وكمان ⋂ᵢ Aᵢ = ∅ فمكملته {1,2,3,4,5}، مش ⋂ᵢ Aᵢ′ = {5}.","خطأ: القانون بيمتد لأي عدد من المجموعات، والتلاتة مثال كافٍ للتحقق."] },
 
-      // ==================== UNIT 2: RELATIONS (Q22–Q42 + E4–E6) ====================
+      // ==================== UNIT 2: RELATIONS (Q22–Q42, Q116–Q120 + E4–E6, E17) ====================
       { id:'Q22', unit:'unit2', type:'mcq', src:'Question Bank · Q22',
         stem:'A = {1, 2, 3} and B = {2, 4}. How many relations from A to B are there?',
         ar:'كم عدد العلاقات الممكنة من A إلى B؟',
@@ -2692,6 +2774,36 @@
         opts:['{(1,2), (2,2), (3,2)}', '{(1,1), (2,2), (3,2)}', "{(1,2), (3,2), (2,1)}", '{(1,2), (2,2), (3,1)}'], ans:0,
         exp:['صحيح: 1→2→2 يعطي (1,2)، 2→2→2 يعطي (2,2)، 3→1→2 يعطي (3,2).', 'خطأ: لا يوجد مسار من 1 إلى 1.', "خطأ: (2,1) مش ناتج من أي جسر في R.", 'خطأ: (3, 1) لا ينتج في R ∘ R.']
       },
+      { id:'Q116', unit:'unit2', type:'mcq', src:'Question Bank · Q116',
+        stem:"R = {(1, 3), (2, 3), (3, 4)} is a relation from A = {1, 2, 3} to B = {3, 4}. Which statement is correct?",
+        ar:"إذا كانت R = {(1, 3), (2, 3), (3, 4)} علاقة من A = {1, 2, 3} إلى B = {3, 4}، فأي عبارة صحيحة؟",
+        vocab:[["inverse relation","العلاقة العكسية"]],
+        opts:["R⁻¹ = {(3, 1), (3, 2), (4, 3)} and Domain(R⁻¹) = {3, 4}","R⁻¹ = {(3, 1), (3, 2), (4, 3)} and Domain(R⁻¹) = {1, 2, 3}","R⁻¹ = {(1, 3), (2, 3), (3, 4)}","R⁻¹ = {(3, 1), (3, 2), (4, 3)} and Range(R⁻¹) = {3, 4}"], ans:0,
+        exp:["صحيح: بنقلب كل زوج، ومجال المعكوس = مدى الأصل = {3, 4}.","خطأ: {1, 2, 3} هي مدى R⁻¹ (ومجال R)، مش مجالها؛ المجال والمدى بيتبادلوا مكانهم.","خطأ: العلاقة ماتفضلش زي ما هي؛ كل زوج لازم يتقلب من (a, b) لـ (b, a).","خطأ: مدى R⁻¹ = {1, 2, 3}، و{3, 4} هي مجالها."] },
+      { id:'Q117', unit:'unit2', type:'mcq', src:'Question Bank · Q117',
+        stem:"R = {(1, 2), (2, 3), (3, 1)} is a relation on A = {1, 2, 3}. What is R² = R ∘ R?",
+        ar:"إذا كانت R = {(1, 2), (2, 3), (3, 1)} علاقة على A = {1, 2, 3}، فما R² = R ∘ R؟",
+        vocab:[["composition","تركيب العلاقات"]],
+        opts:["{(1, 3), (2, 1), (3, 2)}","{(1, 2), (2, 3), (3, 1)}","{(1, 1), (2, 2), (3, 3)}","{(1, 3), (2, 1)}"], ans:0,
+        exp:["صحيح: (1,2) مع (2,3) ⇒ (1,3)، و(2,3) مع (3,1) ⇒ (2,1)، و(3,1) مع (1,2) ⇒ (3,2).","خطأ: دي R نفسها؛ التركيب بيشيل الجسر ويكتب الزوج الجديد.","خطأ: دي علاقة التساوي، ومفيش زوج منها اتحقق من التركيب.","خطأ: ناقصة (3, 2) اللي جاية من (3,1) مع (1,2)."] },
+      { id:'Q118', unit:'unit2', type:'mcq', src:'Question Bank · Q118',
+        stem:"A relation R on A = {1, 2, 3} is given by a 0/1 table: row 1 = 1 1 0, row 2 = 0 0 0, row 3 = 1 0 1. Which statement is correct?",
+        ar:"علاقة R على A = {1, 2, 3} معطاة بجدول 0/1: الصف 1 = 1 1 0، الصف 2 = 0 0 0، الصف 3 = 1 0 1. أي عبارة صحيحة؟",
+        vocab:[["0/1 table","جدول الصفر والواحد"]],
+        opts:["|R| = 4, Domain = {1, 3}, Range = {1, 2, 3}","|R| = 4, Domain = {1, 2, 3}, Range = {1, 3}","|R| = 4, Domain = {1, 3}, Range = {1, 3}","|R| = 5, Domain = {1, 3}, Range = {1, 3}"], ans:0,
+        exp:["صحيح: الوحايد أربعة — (1,1) و (1,2) من الصف الأول، و (3,1) و (3,3) من الصف التالت — فـ |R| = 4. الصفوف اللي فيها 1 هي {1, 3} فالمجال = {1, 3}، والأعمدة اللي فيها 1 هي {1, 2, 3} فالمدى = {1, 2, 3}.","خطأ: الصف التاني كله أصفار فـ 2 مش في المجال، لكن العمود التاني فيه 1 في الصف الأول فـ 2 موجود في المدى.","خطأ: المدى بياخد الأعمدة اللي فيها 1؛ العمود 2 فيه 1 (من الزوج (1,2)) فـ 2 لازم يكون في المدى.","خطأ: الوحايد 4 مش 5 — اتنين في الصف الأول، وصفر في التاني، واتنين في التالت."] },
+      { id:'Q119', unit:'unit2', type:'mcq', src:'Question Bank · Q119',
+        stem:"R = {(a, b) : b = 3a − 4}, and (m, 8) and (5, n) are members of R. What are m and n?",
+        ar:"إذا كانت R = {(a, b) : b = 3a − 4} وكان (m, 8) و (5, n) عضوين في R، فما m و n؟",
+        vocab:[["find the unknowns","إيجاد المجاهيل"]],
+        opts:["m = 4, n = 11","m = 12, n = 11","m = 4, n = 12","m = 3, n = 11"], ans:0,
+        exp:["صحيح: 8 = 3m − 4 ⇒ 3m = 12 ⇒ m = 4، و n = 3(5) − 4 = 11.","خطأ: m = 12 ناتجة من الوقوف عند 3m = 12 من غير قسمة على 3.","خطأ: n = 12 ناتجة من نسيان −4 في n = 3(5) − 4.","خطأ: m = 3 ناتجة من 3m = 8 + 4 = 12 مقسومة غلط، أو من نسيان إن المعادلة 3m مش m."] },
+      { id:'Q120', unit:'unit2', type:'mcq', src:'Question Bank · Q120',
+        stem:"R is a relation from A to B. Which statement is true for every relation R?",
+        ar:"R علاقة من A إلى B. أي عبارة صحيحة لكل علاقة R؟",
+        vocab:[["inverse relation","العلاقة العكسية"]],
+        opts:["Domain(R⁻¹) = Range(R) and Range(R⁻¹) = Domain(R)","Domain(R⁻¹) = Domain(R)","Range(R⁻¹) = Range(R)","|R⁻¹| = |R| only when R is symmetric"], ans:0,
+        exp:["صحيح: قلب الأزواج بيحوّل المساقط الأولى لتانية والعكس، فالمجال والمدى بيتبادلوا.","خطأ: مجال المعكوس هو مدى الأصل، ومش لازم يتساووا (مثال: علاقة من A لـ B وفيهم عناصر مالهاش صورة).","خطأ: نفس السبب؛ المدى بيتحول لمجال، ومش مضمون إنه يساوي المدى الأصلي.","خطأ: عدد أزواج المعكوس = عدد أزواج الأصل دايمًا، لأن كل زوج بيتقلب لواحد بس."] },
       { id:'E4', unit:'unit2', type:'essay', src:'Question Bank · E4',
         stem:'Given A = {(a, b) : b = 2a − 5}. If (m, 5) and (7, n) are members of A, find m and n with full steps:',
         ar:'إذا كانت العلاقة b = 2a − 5 وكان (m, 5) و (7, n) ينتميان لها، اختر الحل الكامل الصحيح لإيجاد m و n:',
@@ -2713,8 +2825,14 @@
         opts:['R = {(2,1), (3,2), (4,3)}, R⁻¹ = {(1,2), (2,3), (3,4)}, R² = {(3,1), (4,2)} (since 3→2→1 and 4→3→2).', "R = {(2,1), (3,2), (4,3)}, R⁻¹ = {(1,2), (2,3), (3,4)}, R² = {(3,1)} because only 3→2→1 is a bridge.", "R = {(2,1), (3,2), (4,3)}, R⁻¹ = {(2,1), (3,2), (4,3)}, R² = {(1,1), (2,2)} since R equals its own inverse.", "R = {(1,2), (2,3), (3,4)}, R⁻¹ = {(2,1), (3,2), (4,3)}, R² = {(1,3), (2,4)} because 1→2→3 and 2→3→4."], ans:0,
         exp:['صحيح: a أكبر من b بـ 1، ثم عكسنا الأزواج لـ R⁻¹ وتتبعنا الجسر لـ R².', "خطأ: نسيت الزوج (4,2) في R².", "خطأ: R⁻¹ مش نفس R، و R² مش {(1,1),(2,2)}.", "خطأ: ده حل القاعدة b = a + 1 مش a = b + 1."]
       },
+      { id:'E17', unit:'unit2', type:'essay', src:'Question Bank · E17',
+        stem:"R = {(1, 2), (2, 2), (3, 1)} is a relation on A = {1, 2, 3}. Find R⁻¹, Domain(R⁻¹) and R²:",
+        ar:"إذا كانت R = {(1, 2), (2, 2), (3, 1)} علاقة على A = {1, 2, 3}، فأوجد R⁻¹ و Domain(R⁻¹) و R²:",
+        vocab:[["inverse relation","العلاقة العكسية"],["composition","التركيب"]],
+        opts:["R⁻¹ = {(2, 1), (2, 2), (1, 3)}, Domain(R⁻¹) = {1, 2}, and R² = {(1, 2), (2, 2), (3, 2)}","R⁻¹ = {(2, 1), (2, 2), (1, 3)}, Domain(R⁻¹) = {1, 2, 3}, and R² = {(1, 2), (2, 2), (3, 2)}","R⁻¹ = {(2, 1), (2, 2), (1, 3)}, Domain(R⁻¹) = {1, 2}, and R² = {(1, 2), (2, 2), (3, 1)}","R⁻¹ = {(2, 1), (2, 2), (3, 1)}, Domain(R⁻¹) = {1, 2}, and R² = {(1, 2), (2, 2), (3, 2)}"], ans:0,
+        exp:["صحيح: القلب بيدي R⁻¹، ومجالها = مدى R = {1, 2}، والتركيب بالجسر بيدي (1,2) و(2,2) و(3,2).","خطأ: {1, 2, 3} هي مدى R⁻¹ (ومجال R)؛ المجال هنا {1, 2} بس لأن 3 مش مسقط تاني في أي زوج.","خطأ: R² مش R؛ (3,1) لازم تتغير لأن بعدها (1,2) فبيبقى (3,2).","خطأ: (3,1) ماتقلبتش؛ لازم تبقى (1,3) في R⁻¹."] },
 
-      // ==================== UNIT 3: MATRICES (Q43–Q67 + E7–E9) ====================
+      // ==================== UNIT 3: MATRICES (Q43–Q67, Q121–Q125 + E7–E9, E18) ====================
       { id:'Q43', unit:'unit3', type:'mcq', src:'Question Bank · Q43',
         stem:`A = ${M([[1,2,3],[4,5,6]])}. Find the entry a₂₃`,
         ar:'أوجد العنصر a₂₃ (الصف الثاني، العمود الثالث) في المصفوفة A.',
@@ -2890,6 +3008,66 @@
         opts:[M([[0,0],[0,0]]), M([[1,1],[1,1]]), M([[2,2],[2,2]]), M([[2,0],[0,2]])], ans:1,
         exp:['خطأ: لو كانت −4A + 3I₂ كان طلع صفر.', 'صحيح: A²=[[5,4],[4,5]]، و 3A=[[6,3],[3,6]]، و 2I₂=[[2,0],[0,2]]، إذن [[5−6+2, 4−3+0],[4−3+0, 5−6+2]] = [[1,1],[1,1]].', 'خطأ: خطأ في الطرح.', "خطأ: ده 2I₂ نفسه، مش الناتج بعد الجمع والطرح."]
       },
+      { id:'Q121', unit:'unit3', type:'mcq', src:'Question Bank · Q121',
+        stem:`A = ${M([[1,2],[0,1]])} and B = ${M([[1,0],[3,1]])}. Which statement is correct?`,
+        ar:'A و B مصفوفتان معطاة. أي عبارة صحيحة؟',
+        vocab:[['non-commutative','الضرب غير إبدالي']],
+        opts:[`AB = ${M([[7,2],[3,1]])} and BA = ${M([[1,2],[3,7]])}, so AB ≠ BA`,
+              `AB = BA = ${M([[7,2],[3,1]])}`,
+              `AB = ${M([[1,2],[3,7]])} and BA = ${M([[7,2],[3,1]])}, so AB ≠ BA`,
+              'AB is not defined because the two matrices are not square'], ans:0,
+        exp:[`صحيح: AB = ${M([[7,2],[3,1]])} و BA = ${M([[1,2],[3,7]])}، والاتنين مختلفين فـ AB ≠ BA.`,
+             'خطأ: الضرب مش إبدالي؛ BA بيطلع مصفوفة تانية خالص.',
+             'خطأ: النتيجتين مقلوبين؛ AB بياخد صفوف A في أعمدة B، وBA العكس.',
+             'خطأ: الاتنين 2×2، فالشرط متحقق (أعمدة الأولى = صفوف التانية = 2).'] },
+      { id:'Q122', unit:'unit3', type:'mcq', src:'Question Bank · Q122',
+        stem:`A = ${M([[1,0],[2,0]])} and B = ${M([[0,0],[3,5]])}. Which statement is correct?`,
+        ar:'A و B مصفوفتان معطاة. أي عبارة صحيحة؟',
+        vocab:[['zero divisors','مقسومات الصفر']],
+        opts:['AB = O although A ≠ O and B ≠ O',
+              'AB ≠ O because neither matrix is the zero matrix',
+              'AB = O, therefore A = O or B = O',
+              'AB = O, therefore BA = O too'], ans:0,
+        exp:[`صحيح: AB = ${M([[0,0],[0,0]])} مع إن المصفوفتين مش صفرية؛ ده معناه إن فيه مقسومات صفر في المصفوفات.`,
+             'خطأ: الضرب اتحسب وطلع صفر رغم إن مفيش مصفوفة صفرية؛ الشرط الوحيد للضرب هو الأبعاد.',
+             'خطأ: AB = O مش معناها إن A أو B صفرية — ده بالظبط الفخ اللي بيتسأل عليه.',
+             `خطأ: BA = ${M([[0,0],[13,0]])} مش صفرية؛ والضرب مش إبدالي فمينفعش نستنتج BA من AB.`] },
+      { id:'Q123', unit:'unit3', type:'mcq', src:'Question Bank · Q123',
+        stem:`A = ${M([[1,0],[0,0]])}, B = ${M([[1,2],[3,4]])} and C = ${M([[1,2],[5,6]])}. Which statement is correct?`,
+        ar:'A و B و C مصفوفات معطاة. أي عبارة صحيحة؟',
+        vocab:[['cancellation','الاختصار في الضرب']],
+        opts:[`AB = AC = ${M([[1,2],[0,0]])} even though B ≠ C, so A cannot be cancelled`,
+              'AB ≠ AC because B ≠ C',
+              'AB = AC, therefore B = C',
+              `AB = AC = ${M([[1,2],[3,4]])}`], ans:0,
+        exp:[`صحيح: AB = AC = ${M([[1,2],[0,0]])} مع إن B ≠ C؛ الصف التاني من A أصفار فضيّع الفرق، فالاختصار ممنوع.`,
+             'خطأ: AB = AC فعلاً؛ اختلاف B و C مش شرط لاختلاف الناتج.',
+             'خطأ: AB = AC مش دليل على إن B = C؛ الاختصار مسموح بس لو A ليها معكوس.',
+             `خطأ: الناتج ${M([[1,2],[0,0]])} مش ${M([[1,2],[3,4]])}؛ الصف التاني من A كله أصفار.`] },
+      { id:'Q124', unit:'unit3', type:'mcq', src:'Question Bank · Q124',
+        stem:'Which statement is true for all 2 × 2 matrices A and B?',
+        ar:'أي عبارة صحيحة لكل المصفوفات 2 × 2 A و B؟',
+        vocab:[['symmetric matrix','المصفوفة المتماثلة'],['determinant','المحدد']],
+        opts:['A + Aᵀ is symmetric for every A',
+              'det(A + B) = det(A) + det(B)',
+              'det(AB) = det(A) · det(B) only when A = B',
+              'A − Aᵀ = O for every A'], ans:0,
+        exp:['صحيح: (A + Aᵀ)ᵀ = Aᵀ + A = A + Aᵀ، فالشرط Aᵀ = A متحقق دايمًا.',
+             `خطأ: المحدد مش خطي في الجمع؛ جرّب A = ${M([[1,0],[0,1]])} و B = ${M([[-1,0],[0,-1]])}: محدد كل واحدة 1، والمجموع O محدده 0.`,
+             'خطأ: |AB| = |A|·|B| لكل مصفوفتين بنفس الحجم، مش بس لما A = B.',
+             `خطأ: A − Aᵀ = O بس لما A تكون متماثلة؛ جرّب A = ${M([[0,1],[0,0]])} هتلاقي A − Aᵀ ≠ O.`] },
+      { id:'Q125', unit:'unit3', type:'mcq', src:'Question Bank · Q125',
+        stem:`A = ${M([[1,2],[0,1]])} and B = ${M([[3,2],[1,1]])}. Which statement is correct?`,
+        ar:'A و B مصفوفتان معطاة. أي عبارة صحيحة؟',
+        vocab:[['inverse of a sum','معكوس المجموع']],
+        opts:[`(A + B)⁻¹ = ${M([['1/2',-1],['-1/4',1]])} ≠ A⁻¹ + B⁻¹ = ${M([[2,-4],[-1,4]])}`,
+              `(A + B)⁻¹ = A⁻¹ + B⁻¹ = ${M([[2,-4],[-1,4]])}`,
+              `(A + B)⁻¹ = ${M([[1,-2],[-1,3]])}`,
+              'A + B has no inverse because det(A + B) = 0'], ans:0,
+        exp:[`صحيح: A + B = ${M([[4,4],[1,2]])} ومحددها 4، فمعكوسها ${M([['1/2',-1],['-1/4',1]])}؛ ومجموع المعكوسين ${M([[2,-4],[-1,4]])} — مختلفين.`,
+             'خطأ: المعكوس مابيتوزعش على الجمع؛ الطرفين مش متساويين خالص.',
+             'خطأ: دي B⁻¹ نفسها، مش معكوس A + B.',
+             'خطأ: det(A + B) = 4×2 − 4×1 = 4 ≠ 0، فالمعكوس موجود.'] },
       { id:'E7', unit:'unit3', type:'essay', src:'Question Bank · E7',
         stem:'Suppose A is 3 × 2 and B is 2 × 4. Explain why (AB)ᵀ = BᵀAᵀ is well-defined while AᵀBᵀ is NOT defined:',
         ar:'إذا كان حجم A هو 3×2 و B هو 2×4، اشرح لماذا (AB)ᵀ = BᵀAᵀ معرّف بينما AᵀBᵀ غير معرّف:',
@@ -2911,8 +3089,14 @@
         opts:['Check (AB)(B⁻¹A⁻¹) = A(BB⁻¹)A⁻¹ = AIA⁻¹ = AA⁻¹ = I (by associativity), so (AB)⁻¹ = B⁻¹A⁻¹. For AX = B, left-multiply both sides by A⁻¹: A⁻¹(AX) = A⁻¹B ⇒ IX = A⁻¹B ⇒ X = A⁻¹B (NOT BA⁻¹).', "To solve AX = B, right-multiply both sides by A⁻¹, which gives AXA⁻¹ = BA⁻¹, so X = BA⁻¹ after the A cancels, and the rule (AB)⁻¹ = A⁻¹B⁻¹ follows in the same order.", "Since AB = BA for matrices of the same size, the order does not matter, so (AB)⁻¹ = A⁻¹B⁻¹ = B⁻¹A⁻¹ follows immediately from the definition of the inverse matrix.", "Check (AB)(A⁻¹B⁻¹) = (AA⁻¹)(BB⁻¹) = I by associativity, which proves the rule, then solve AX = B by dividing both sides of the equation by A to get X = B/A in a single step of algebra."], ans:0,
         exp:['صحيح: برهان سليم بالدمج، وضرب من اليسار في A⁻¹.', "خطأ: الضرب من اليمين بيدي AXA⁻¹ ومابيفصلش X.", "خطأ: AB ≠ BA في العموم، فالترتيب هو اللي بيفرق.", "خطأ: مفيش قسمة على مصفوفة، ومفيش تبديل في الضرب."]
       },
+      { id:'E18', unit:'unit3', type:'essay', src:'Question Bank · E18',
+        stem:`A = ${M([[1,0],[0,0]])}, B = ${M([[1,2],[3,4]])}, C = ${M([[1,2],[5,6]])}. Show whether A can be cancelled from AB = AC:`,
+        ar:"إذا كانت A و B و C كالآتي، بيّن هل ينفع نختصر A من AB = AC:",
+        vocab:[["cancellation","الاختصار"]],
+        opts:["AB = AC = [[1, 2], [0, 0]] while B ≠ C, so A cannot be cancelled; cancellation needs A invertible.","AB = AC implies B = C for every matrix A.","AB ≠ AC here, because B and C are different matrices.","AB = AC, and B = C because the second rows of B and C do not affect the product."], ans:0,
+        exp:["صحيح: الناتجين متساويين مع إن B ≠ C؛ الصف التاني من A أصفار فبيضيّع الفرق، والاختصار مش مسموح إلا لو A ليها معكوس.","خطأ: القاعدة دي مش صحيحة في المصفوفات؛ الاختصار مسموح بس لما A تكون قابلة للعكس.","خطأ: AB = AC فعلاً؛ اختلاف B و C مش دليل على اختلاف الناتج.","خطأ: AB = AC صح، لكن ده مش معناه B = C؛ النتيجة إن A مالهاش معكوس."] },
 
-      // ==================== UNIT 4: INEQUALITIES (Q68–Q96 + E10–E12) ====================
+      // ==================== UNIT 4: INEQUALITIES (Q68–Q96, Q126–Q130 + E10–E12, E19) ====================
       { id:'Q68', unit:'unit4', type:'mcq', src:'Question Bank · Q68',
         stem:'Which of these numbers is irrational?',
         ar:'أي من الأعداد التالية غير نسبي؟',
@@ -3116,6 +3300,36 @@
         opts:[']−∞, −4[ ∪ ]4, ∞[', "]−∞, −4] ∪ [4, ∞[", ']−4, 4[', ']4, ∞['], ans:0,
         exp:['صحيح: 1/|x| < 1/4 ⟹ |x| > 4 ⟹ ]−∞, −4[ ∪ ]4, ∞[.', "خطأ: عند 4 و −4 الطرفين متساويين، والشرط < مش ≤.", 'خطأ: هذا حل |x| < 4.', 'خطأ: نسيت الجزء السالب.']
       },
+      { id:'Q126', unit:'unit4', type:'mcq', src:'Question Bank · Q126',
+        stem:"−5 < −2. Which statement about this comparison is correct?",
+        ar:"−5 < −2. أي عبارة صحيحة عن هذه المقارنة؟",
+        vocab:[["order definition","تعريف الترتيب"]],
+        opts:["−5 < −2 ⇔ (−2) − (−5) > 0","−5 < −2 ⇔ (−5) − (−2) > 0","−5 < −2 because |−5| < |−2|","a < b ⇔ b − a < 0"], ans:0,
+        exp:["صحيح: (−2) − (−5) = 3 > 0، فالفرق موجب والأصغر هو −5.","خطأ: (−5) − (−2) = −3 < 0، وده معناه إن −5 مش أصغر؛ الفرق لازم يكون (الأكبر − الأصغر).","خطأ: |−5| = 5 و |−2| = 2، يعني |−5| > |−2|؛ والقيمة المطلقة مش مقياس للترتيب.","خطأ: ده مقلوب؛ b − a < 0 معناها b < a، والصح a < b ⇔ b − a > 0."] },
+      { id:'Q127', unit:'unit4', type:'mcq', src:'Question Bank · Q127',
+        stem:"a = −4 and b = −1. Which statement is correct?",
+        ar:"إذا كانت a = −4 و b = −1، فأي عبارة صحيحة؟",
+        vocab:[["reciprocal","قاعدة المقلوب"]],
+        opts:["1/a = −1/4 > −1 = 1/b, because a and b have the same sign","1/a < 1/b because a < b","1/a = 1/b","the reciprocal rule does not apply to negative numbers"], ans:0,
+        exp:["صحيح: العددين سالبين (نفس الإشارة) فالمقلوب بيقلب الترتيب: −1/4 > −1.","خطأ: المقلوب بيقلب الترتيب لما الإشارتين متفقين، فمش بيحافظ عليه.","خطأ: −1/4 ≠ −1؛ المقلوب بيغير القيمة مش بس الإشارة.","خطأ: القاعدة بتنطبق على السالب، بس بشرط نفس الإشارة."] },
+      { id:'Q128', unit:'unit4', type:'mcq', src:'Question Bank · Q128',
+        stem:"a = −5 and b = −1, with a < b. Which statement is correct?",
+        ar:"إذا كانت a = −5 و b = −1 مع a < b، فأي عبارة صحيحة؟",
+        vocab:[["squaring","قاعدة التربيع"]],
+        opts:["a² > b² because both numbers are negative, so squaring flips the order","a² < b² because a < b","a² = b²","a² < b² because squaring always flips the order"], ans:0,
+        exp:["صحيح: (−5)² = 25 و (−1)² = 1، فالتربيع قلب الترتيب لأن الاتنين سالبين.","خطأ: التربيع مابيحافظش على الترتيب لما الاتنين سالبين؛ ده بالظبط الفخ.","خطأ: 25 ≠ 1.","خطأ: التربيع مابيقلبش دايماً؛ بيقلب بس لما الاتنين سالبين، ولو موجبين بيفضل زي ما هو (3 < 4 ⇒ 9 < 16)."] },
+      { id:'Q129', unit:'unit4', type:'mcq', src:'Question Bank · Q129',
+        stem:"What is the correct first step to solve 1/(x − 2) < 1/(x − 3)?",
+        ar:"إيه أول خطوة صح لحل 1/(x − 2) < 1/(x − 3)؟",
+        vocab:[["sign table","جدول الإشارة"]],
+        opts:["Move everything to one side: 1/(x − 2) − 1/(x − 3) < 0, then combine into a single fraction","Multiply both sides by (x − 2)(x − 3)","Take the reciprocal of both sides: (x − 2) > (x − 3)","Multiply by (x − 3) first, then by (x − 2)"], ans:0,
+        exp:["صحيح: نوحّد في كسر واحد ونجيب أصفار البسط والمقام، وبعدها جدول الإشارة.","خطأ: (x − 2)(x − 3) إشارته مش معروفة، والضرب في مقدار مجهول الإشارة ممكن يقلب المتباينة.","خطأ: مقلوب الطرفين بيقلب الاتجاه بس لما الطرفين نفس الإشارة، ومش بيحل المقامات.","خطأ: نفس غلطة الضرب في مقدار مجهول الإشارة، ومرتين كمان."] },
+      { id:'Q130', unit:'unit4', type:'mcq', src:'Question Bank · Q130',
+        stem:"Solve 1/|x − 2| < 1/|x − 3| completely.",
+        ar:"حل المتباينة 1/|x − 2| < 1/|x − 3| حلاً كاملاً.",
+        vocab:[["two absolute values","قيمتين مطلقتين"]],
+        opts:["]5/2, ∞[ − {3}","]5/2, ∞[","]−∞, 5/2[","]2, 3["], ans:0,
+        exp:["صحيح: |x − 3| < |x − 2| ⇒ (x − 3)² < (x − 2)² ⇒ x > 5/2، مع استبعاد x = 3 لأنها بتصفّر المقام وجوه الفترة.","خطأ: نسيت تستبعد x = 3؛ عندها المقام بصفر والمتباينة مش معرّفة أصلاً.","خطأ: التربيع بيدي x > 5/2 مش أصغر منها؛ راجع إشارة −6x + 9 < −4x + 4.","خطأ: دي الفترة بين الجذرين، وهي مش الحل؛ جرّب x = 2.4 هتلاقي 2.5 < 1.67 وده غلط."] },
       { id:'E10', unit:'unit4', type:'essay', src:'Question Bank · E10',
         stem:'Solve 1/x < 1/4 and explain why multiplying both sides directly by 4x gives an incomplete/wrong answer:',
         ar:'حل المتباينة 1/x < 1/4 واشرح لماذا الضرب المباشر في 4x يعطي إجابة خاطئة/ناقصة:',
@@ -3137,8 +3351,14 @@
         opts:["All four have solution ℝ because a square is never negative, so the inequality holds for every real number x, and the single point x = −1 does not change the answer in any of the four cases.", 'Since (x + 1)² ≥ 0 for all x ∈ ℝ and equals 0 only at x = −1: (x + 1)² ≤ 0 has solution {−1}; (x + 1)² < 0 has solution ∅; (x + 1)² > 0 has solution ℝ − {−1}; and (x + 1)² ≥ 0 has solution ℝ.', "(x + 1)² ≤ 0 has solution ∅ because a square can never be negative, and (x + 1)² > 0 has solution ℝ because the square is positive everywhere, including at the point x = −1 itself.", "(x + 1)² ≤ 0 gives ]−∞, −1] by taking the square root of both sides, and (x + 1)² > 0 gives ]−1, ∞[ because the square stays positive to the right of the root −1 and to its left."], ans:1,
         exp:["خطأ: المربع بيساوي صفر عند x = −1، فده بيفرق في ≤ و >.", 'صحيح: مقارنة دقيقة تماماً للحالات الأربع.', "خطأ: x = −1 بيحقق ≤ 0 ومابيحققش > 0، فالحالتين غلط.", "خطأ: المربع مابيتحولش لفترة، والقيم الاتنين مش متساويين مع الدالة."]
       },
+      { id:'E19', unit:'unit4', type:'essay', src:'Question Bank · E19',
+        stem:"Solve 1/(x − 2) < 1/(x − 3) completely, and explain why multiplying by the denominators is invalid:",
+        ar:"حل المتباينة 1/(x − 2) < 1/(x − 3) حلاً كاملاً، واشرح ليه الضرب في المقامين غلط:",
+        vocab:[["fractional inequality","المتباينة الكسرية"]],
+        opts:["1/(x−2) − 1/(x−3) = −1/((x−2)(x−3)) < 0, so (x−2)(x−3) > 0, giving x < 2 or x > 3; x = 2 and x = 3 are forbidden and already outside the open intervals.","Multiply by (x−2)(x−3): 1 < 1, which is false, so there is no solution.","Multiply by (x−2)(x−3) and flip: (x−3) < (x−2), i.e. −3 < −2, which holds for all x except 2 and 3.","1/(x−2) < 1/(x−3) ⇒ (x−2) > (x−3) ⇒ −2 > −3, so the solution is all real x."], ans:0,
+        exp:["صحيح: التوحيد بيدي −1/((x−2)(x−3)) < 0، والمقام لازم يبقى موجب، فالحل ]−∞, 2[ ∪ ]3, ∞[.","خطأ: الضرب في مقدار مجهول الإشارة غير مسموح؛ والوصول لـ 1 < 1 غلط أصلاً لأن الضرب مش صحيح.","خطأ: مينفعش نضرب ونقلب من غير ما نعرف إشارة (x−2)(x−3)؛ النتيجة دي بتقول كل الأعداد ما عدا 2 و 3.","خطأ: مقلوب الطرفين بيقلب الاتجاه بس لما الطرفين نفس الإشارة، وده مش متحقق دايمًا."] },
 
-      // ==================== UNIT 5: COMPLEX NUMBERS (Q97–Q110 + E13–E15) ====================
+      // ==================== UNIT 5: COMPLEX NUMBERS (Q97–Q110, Q131–Q135 + E13–E15, E20) ====================
       { id:'Q97', unit:'unit5', type:'mcq', src:'Question Bank · Q97',
         stem:'i² = ?',
         ar:'ما قيمة i²؟',
@@ -3237,6 +3457,36 @@
         opts:['4i', '−4i', '4', '−4'], ans:3,
         exp:['خطأ: i² = −1 عدد حقيقي.', 'خطأ: i² = −1 وليس −i.', 'خطأ: 4i² = −4 وليس +4.', 'صحيح: (1 + i)² = 1 + 2i − 1 = 2i، إذن (1 + i)⁴ = (2i)² = 4i² = −4.']
       },
+      { id:'Q131', unit:'unit5', type:'mcq', src:'Question Bank · Q131',
+        stem:"For z = 4 − 3i, what is z · z̄?",
+        ar:"إذا كان z = 4 − 3i، فما قيمة z · z̄؟",
+        vocab:[["conjugate product","حاصل ضرب العدد في مرافقه"]],
+        opts:["25","7","5","25i"], ans:0,
+        exp:["صحيح: (4 − 3i)(4 + 3i) = 16 − 9i² = 16 + 9 = 25، وده = |z|².","خطأ: 7 = 16 − 9؛ حاصل ضرب المرافقين بيجمع المربعين مش بيطرحهم.","خطأ: 5 هو المقياس |z|، وحاصل الضرب = مربع المقياس = 25.","خطأ: الناتج عدد حقيقي دايماً؛ i² = −1 بتشيل الجزء التخيلي."] },
+      { id:'Q132', unit:'unit5', type:'mcq', src:'Question Bank · Q132',
+        stem:"Write (2 − i)/(3 + i) in the form a + bi.",
+        ar:"اكتب (2 − i)/(3 + i) على الصورة a + bi.",
+        vocab:[["division","القسمة بالمرافق"]],
+        opts:["1/2 − i/2","1/2 + i/2","5 − 5i","−1/2 + i/2"], ans:0,
+        exp:["صحيح: نضرب في مرافق المقام: (2 − i)(3 − i)/10 = (5 − 5i)/10 = 1/2 − i/2.","خطأ: الإشارة غلط؛ (2 − i)(3 − i) فيها −5i مش +5i.","خطأ: ده البسط بعد الضرب من غير ما تقسم على المقام 10.","خطأ: الإشارتين مقلوبين؛ الجزء الحقيقي 5/10 = +1/2."] },
+      { id:'Q133', unit:'unit5', type:'mcq', src:'Question Bank · Q133',
+        stem:"z₁ = 2 + 3i and z₂ = 1 − 4i. What is Im(z₁ · z₂)?",
+        ar:"إذا كانت z₁ = 2 + 3i و z₂ = 1 − 4i، فما Im(z₁ · z₂)؟",
+        vocab:[["imaginary part","الجزء التخيلي"]],
+        opts:["−5","−5i","5","14"], ans:0,
+        exp:["صحيح: z₁z₂ = 2 − 8i + 3i − 12i² = 14 − 5i، فالجزء التخيلي −5.","خطأ: Im(z) هو الرقم بدون i؛ −5i هي الحد كامل مش الجزء التخيلي.","خطأ: الإشارة غلط؛ 3i − 8i = −5i مش +5i.","خطأ: 14 هو الجزء الحقيقي Re، مش التخيلي."] },
+      { id:'Q134', unit:'unit5', type:'mcq', src:'Question Bank · Q134',
+        stem:"Simplify i⁻¹⁸.",
+        ar:"بسّط i⁻¹⁸.",
+        vocab:[["negative exponent","الأس السالب"]],
+        opts:["−1","1","i","−i"], ans:0,
+        exp:["صحيح: i⁻¹⁸ = 1/i¹⁸، و i¹⁸ = i^(16+2) = i² = −1، فالناتج 1/(−1) = −1.","خطأ: 1 ناتجة من i¹⁶ = 1 ونسيان الباقي 2.","خطأ: i ناتجة من باقي 1، والباقي هنا 2.","خطأ: −i ناتجة من باقي 3، والباقي هنا 2."] },
+      { id:'Q135', unit:'unit5', type:'mcq', src:'Question Bank · Q135',
+        stem:"z = −3 + 4i. Which statement about its Argand representation and modulus is correct?",
+        ar:"إذا كان z = −3 + 4i، فأي عبارة صحيحة عن تمثيله على مستوى أرجاند ومقياسه؟",
+        vocab:[["Argand plane","مستوى أرجاند"],["modulus","المقياس"]],
+        opts:["the point (−3, 4) with |z| = 5","the point (4, −3) with |z| = 5","the point (−3, 4) with |z| = 7","the point (3, −4) with |z| = 5"], ans:0,
+        exp:["صحيح: المحور الأفقي حقيقي (−3) والرأسي تخيلي (4)، و|z| = √(9 + 16) = 5.","خطأ: المحورين متبادلين؛ الإحداثي الأول حقيقي والتاني تخيلي.","خطأ: 7 = 3 + 4 (جمع بدل تربيع وجذر)؛ المقياس من فيثاغورس.","خطأ: (3, −4) هي المرافق z̄، مش z."] },
       { id:'E13', unit:'unit5', type:'essay', src:'Question Bank · E13',
         stem:'Compute √(−4) × √(−9) and explain why writing √((−4)(−9)) = √36 = 6 is mathematically invalid:',
         ar:'احسب √(−4) × √(−9) واشرح لماذا كتابة √((−4)(−9)) = 6 خطأ رياضي:',
@@ -3257,7 +3507,13 @@
         vocab:[['Simplify','بسّط']],
         opts:["((1 − i)²)⁵ = (2i)⁵ = 32 · i⁵ = 32i, since (1 − i)² = 2i and i⁵ = i.", "((1 − i)²)⁵ = (−2i)⁵ = −32 · i⁵ = +32i, since i⁵ = −i and the signs cancel out.", "(1 − i)¹⁰ = 1¹⁰ − i¹⁰ = 1 − (−1) = 2, since the power applies to each term.", 'Rewrite as ((1 − i)²)⁵ = (1 − 2i + i²)⁵ = (−2i)⁵ = (−2)⁵ · i⁵ = −32 · i = −32i.'], ans:3,
         exp:["خطأ: (1 − i)² = −2i مش +2i.", "خطأ: i⁵ = +i، فالناتج −32i مش +32i.", "خطأ: الأس مابيتوزعش على الطرح جوه القوس.", 'صحيح: خطوات الحل كاملة بالترتيب.']
-      }
+      },
+      { id:'E20', unit:'unit5', type:'essay', src:'Question Bank · E20',
+        stem:"For z = (2 − i)/(3 + i), write z in the form a + bi and find |z| and z · z̄:",
+        ar:"إذا كان z = (2 − i)/(3 + i)، اكتب z على الصورة a + bi وأوجد |z| و z · z̄:",
+        vocab:[["division","القسمة بالمرافق"],["modulus","المقياس"]],
+        opts:["z = 1/2 − i/2, |z| = √(1/2), z · z̄ = 1/2","z = 1/2 + i/2, |z| = √(1/2), z · z̄ = 1/2","z = 5 − 5i, |z| = √50, z · z̄ = 50","z = 1/2 − i/2, |z| = 1/2, z · z̄ = 1/4"], ans:0,
+        exp:["صحيح: الضرب في المرافق بيدي (5 − 5i)/10 = 1/2 − i/2، و|z| = √(1/4 + 1/4) = √(1/2)، و z·z̄ = 1/4 + 1/4 = 1/2.","خطأ: الإشارة غلط؛ الجزء التخيلي −1/2 مش +1/2.","خطأ: نسيت تقسم على المقام 10؛ الناتج ده البسط قبل القسمة.","خطأ: |z| = √(1/2) مش 1/2، و z·z̄ = |z|² = 1/2 مش 1/4."] },
     ];
     // Route every Arabic string that carries a formula through the bidi guard.
     QUESTIONS.forEach(q => {
@@ -3621,14 +3877,14 @@
 
     window.selectExamMode = function(cnt, mins) {
       examCount = cnt; examMins = mins;
-      [30, 50, 110].forEach(n => {
+      [30, 50, 135].forEach(n => {
         document.getElementById('ex-opt-' + n).style.borderColor = n === cnt ? 'var(--accent)' : 'var(--border)';
       });
     };
 
     window.startExam = function() {
       examAns = {}; examFlags = {}; examDone = false;
-      if (examCount === 110) {
+      if (examCount === 135) {
         examQs = QUESTIONS.filter(q => q.type === 'mcq');
       } else {
         const perUnit = Math.floor(examCount / 5);
