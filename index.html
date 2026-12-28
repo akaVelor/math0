@@ -1393,6 +1393,71 @@
     }
     .split .line { line-height: 1.95; }
     .chain .step.prose { line-height: 1.95; }
+
+    /* ================= INTERACTIVE VISUALS: DISTANCE, MATRIX PRODUCT, AREA ================= */
+    .wgt { direction: rtl; }
+    .wgt-title { font-weight: 800; margin-bottom: 8px; line-height: 1.7; }
+    .wgt-hint { color: var(--text-muted); font-size: 0.88rem; line-height: 1.75; }
+
+    .abs-plot { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 10px; padding: 4px; margin-bottom: 12px; overflow: hidden; }
+    .abs-plot svg { display: block; width: 100%; height: auto; touch-action: none; cursor: ew-resize; outline: none; direction: ltr; }
+    .abs-plot svg:focus-visible { box-shadow: inset 0 0 0 2px var(--accent-border); }
+
+    .abs-modes { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .abs-mode { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .abs-mode.is-on { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    .abs-sliders { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+    .sld { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 2px 8px; min-width: 0; }
+    .sld label { font-size: 0.9rem; font-weight: 700; }
+    .sld output { font-variant-numeric: tabular-nums; font-weight: 800; color: var(--accent); font-size: 0.95rem; text-align: start; padding-inline-start: 6px; }
+    .sld input[type="range"] { grid-column: 1 / -1; width: 100%; accent-color: var(--accent); height: 32px; }
+
+    .abs-read { display: grid; gap: 8px; }
+    .abs-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; }
+    .abs-k { color: var(--text-muted); font-size: 0.88rem; }
+    .abs-big { font-weight: 800; font-size: 1.02rem; }
+    .abs-val { font-weight: 700; }
+    .abs-verdict { font-weight: 700; font-size: 0.92rem; }
+    .abs-verdict.ok { color: var(--green); }
+    .abs-verdict.no { color: var(--red); }
+
+    .mp-flow { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; direction: ltr; }
+    .mp-mat { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; padding: 8px 10px; border-left: 2px solid var(--text); border-right: 2px solid var(--text); border-radius: 8px; width: 130px; flex: 0 0 auto; }
+    .mp-cell { position: relative; border-radius: 7px; transition: background 0.12s; }
+    .mp-cell.hl { background: var(--accent-soft); }
+    .mp-cell.hl input { border-color: var(--accent); }
+    .mp-cell input { width: 100%; min-height: 40px; padding: 4px 2px; text-align: center; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 15px; font-weight: 700; background: var(--bg-surface); color: var(--text); border: 1px solid var(--border); border-radius: 6px; }
+    .mp-cell input:focus { outline: 2px solid var(--accent-border); }
+    .mp-op { font-weight: 800; font-size: 1.25rem; color: var(--text-muted); flex: 0 0 auto; }
+    .mp-out { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; padding: 8px 10px; border-left: 2px solid var(--accent); border-right: 2px solid var(--accent); border-radius: 8px; width: 130px; flex: 0 0 auto; }
+    .mp-out button { min-height: 40px; padding: 4px 2px; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 15px; font-weight: 800; background: var(--bg-surface); color: var(--text); border: 1px solid var(--border); border-radius: 6px; cursor: pointer; transition: background 0.12s, color 0.12s; }
+    .mp-out button.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .mp-out button:focus-visible { outline: 2px solid var(--accent-border); }
+
+    .mp-detail { margin-top: 14px; background: var(--bg-surface); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
+    .mp-dhead { font-weight: 700; font-size: 0.92rem; margin-bottom: 8px; }
+    .mp-eq { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 1rem; font-weight: 800; color: var(--text); overflow-x: auto; padding: 2px 0; text-align: center; }
+    .mp-sub { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.9rem; color: var(--text-muted); overflow-x: auto; padding: 2px 0; text-align: center; }
+
+    .det-grid { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; justify-content: center; }
+    .det-side { display: grid; gap: 10px; justify-items: center; flex: 0 0 auto; }
+    .det-canvas { flex: 1 1 240px; max-width: 432px; min-width: 0; background: var(--bg-surface); border: 1px solid var(--border); border-radius: 10px; padding: 6px; display: flex; justify-content: center; }
+    .det-canvas svg { display: block; max-width: 100%; height: auto; direction: ltr; }
+    .det-read { display: grid; gap: 8px; margin-top: 12px; }
+    .det-note { font-weight: 700; font-size: 0.92rem; }
+    .det-note.warn { color: var(--amber); }
+    .det-note.good { color: var(--green); }
+
+    @media (max-width: 640px) {
+      .abs-sliders { grid-template-columns: 1fr; }
+      .mp-flow { flex-direction: column; gap: 8px; }
+      .mp-op { font-size: 1.1rem; line-height: 1; }
+      .mp-mat, .mp-out { width: 124px; }
+      .det-grid { flex-direction: column; align-items: stretch; }
+      .det-side { justify-items: stretch; }
+    }
+
   </style>
 </head>
 <body>
@@ -1969,6 +2034,33 @@
                 ثالثاً قوى المصفوفة <span class="m" dir="ltr">A², A³, Aⁿ</span> معرّفة فقط للمصفوفة <strong>المربعة</strong>، و <span class="m" dir="ltr">A⁰ = I</span>.<br/>
                               رابعاً ممكن <span class="m" dir="ltr">AB = AC</span> مع إن <span class="m" dir="ltr">B ≠ C</span>: الاختصار في الضرب <strong>مش مسموح</strong>، لأن <span class="m" dir="ltr">A</span> ممكن تضيّع الفرق بين <span class="m" dir="ltr">B</span> و <span class="m" dir="ltr">C</span> لو فيها صفوف متكررة أو أصفار.
               </div>
+              <div class="widget-box wgt" id="mp-widget">
+                <div class="wgt-title">جرّب بنفسك: كل خانة في الناتج بتطلع من صف في <span class="m" dir="ltr">A</span> وعمود في <span class="m" dir="ltr">B</span></div>
+                <div class="wgt-hint" style="margin-bottom:14px;">دوس على أي خانة في الناتج، أو عدّي عليها بالماوس، وشوف الصف والعمود اللي اتلوّنوا والضرب اللي بيحصل. وغيّر أي رقم في المصفوفتين وهتلاقي الناتج بيتحسب على طول.</div>
+                <div class="mp-flow">
+                  <div class="mp-mat" id="mp-A" aria-label="المصفوفة A">
+                    <div class="mp-cell" data-r="0" data-c="0"><input type="number" inputmode="decimal" step="any" value="1" aria-label="عنصر الصف الأول والعمود الأول في A" /></div>
+                    <div class="mp-cell" data-r="0" data-c="1"><input type="number" inputmode="decimal" step="any" value="2" aria-label="عنصر الصف الأول والعمود التاني في A" /></div>
+                    <div class="mp-cell" data-r="1" data-c="0"><input type="number" inputmode="decimal" step="any" value="0" aria-label="عنصر الصف التاني والعمود الأول في A" /></div>
+                    <div class="mp-cell" data-r="1" data-c="1"><input type="number" inputmode="decimal" step="any" value="1" aria-label="عنصر الصف التاني والعمود التاني في A" /></div>
+                  </div>
+                  <div class="mp-op" aria-hidden="true">×</div>
+                  <div class="mp-mat" id="mp-B" aria-label="المصفوفة B">
+                    <div class="mp-cell" data-r="0" data-c="0"><input type="number" inputmode="decimal" step="any" value="3" aria-label="عنصر الصف الأول والعمود الأول في B" /></div>
+                    <div class="mp-cell" data-r="0" data-c="1"><input type="number" inputmode="decimal" step="any" value="2" aria-label="عنصر الصف الأول والعمود التاني في B" /></div>
+                    <div class="mp-cell" data-r="1" data-c="0"><input type="number" inputmode="decimal" step="any" value="1" aria-label="عنصر الصف التاني والعمود الأول في B" /></div>
+                    <div class="mp-cell" data-r="1" data-c="1"><input type="number" inputmode="decimal" step="any" value="1" aria-label="عنصر الصف التاني والعمود التاني في B" /></div>
+                  </div>
+                  <div class="mp-op" aria-hidden="true">=</div>
+                  <div class="mp-out" id="mp-C" role="group" aria-label="المصفوفة الناتجة C">
+                    <button type="button" data-i="0" data-j="0">5</button>
+                    <button type="button" data-i="0" data-j="1">4</button>
+                    <button type="button" data-i="1" data-j="0">1</button>
+                    <button type="button" data-i="1" data-j="1">1</button>
+                  </div>
+                </div>
+                <div class="mp-detail" id="mp-detail" aria-live="polite"></div>
+              </div>
             </div>
 
 
@@ -2000,6 +2092,24 @@
                 <p><strong>وليه مهم للدرجة دي؟</strong> لأنه هو البوابة: المصفوفة ليها معكوس بس لو كانت مربعة ومحددها مش صفر (<span class="m" dir="ltr">det ≠ 0</span>). لو المحدد صفر، المصفوفة شاذة <span class="en-tag" dir="ltr">singular</span> ومفيش معكوس ليها خالص، مش «معكوس بصفر»، لأ مفيش.</p>
                 <p><strong>خاصيتين بيستخدموا كتير:</strong> محدد حاصل الضرب = حاصل ضرب المحددات <span class="m" dir="ltr">|AB| = |A| · |B|</span>، ومحدد المصفوفة المثلثة أو القطرية = حاصل ضرب عناصر القطر الرئيسي (من غير فك). عشان كده <span class="m" dir="ltr">det(I) = 1</span> دايماً.</p>
                 <p><strong>الغلطة الشائعة:</strong> تخلط بين المحدد وعدد العناصر أو تجمع العناصر بدل ما تضرب وتطرح، أو تحسب المحدد وتنسى إن القطر الثانوي بيتضرب بترتيبه (ad − bc، مش ad + bc).</p>
+              </div>
+
+              <div class="widget-box wgt" id="det-widget">
+                <div class="wgt-title">جرّب بنفسك: المحدد هو المساحة اللي المربع بيتحوّل ليها</div>
+                <div class="wgt-hint" style="margin-bottom:14px;">المربع المتقطّع هو الشكل الأصلي، مساحته <bdi dir="ltr">1</bdi>. المصفوفة بتحوّله لمتوازي أضلاع، ومساحة اللي بيطلع هي نفسها <span class="m" dir="ltr">|det|</span>. غيّر أي رقم وشوف الشكل بيتغير إزاي، وخلي المحدد يوصل صفر.</div>
+                <div class="det-grid">
+                  <div class="det-side">
+                    <div class="mp-mat" id="det-mat" aria-label="مصفوفة التحويل">
+                      <div class="mp-cell"><input type="number" inputmode="decimal" step="any" value="2" aria-label="العنصر a" /></div>
+                      <div class="mp-cell"><input type="number" inputmode="decimal" step="any" value="1" aria-label="العنصر b" /></div>
+                      <div class="mp-cell"><input type="number" inputmode="decimal" step="any" value="1" aria-label="العنصر c" /></div>
+                      <div class="mp-cell"><input type="number" inputmode="decimal" step="any" value="2" aria-label="العنصر d" /></div>
+                    </div>
+                    <button type="button" class="btn" id="det-inv">طبّق المعكوس A⁻¹</button>
+                  </div>
+                  <div class="det-canvas"><svg id="det-svg" role="img" aria-label="شبكة عليها مربع الوحدة ومتوازي الأضلاع الناتج عن المصفوفة"></svg></div>
+                </div>
+                <div class="det-read" id="det-read" aria-live="polite"></div>
               </div>
 
               <div class="sub-box">
@@ -2137,6 +2247,40 @@
                 <strong>ثالثاً <span class="m" dir="ltr">|x − b| ≤ a</span> — المركز ونصف القطر</strong>
                 <p style="margin-top:6px;"><span class="m" dir="ltr">|x − b|</span> هي المسافة بين <span class="m" dir="ltr">x</span> و <span class="m" dir="ltr">b</span>، مش بين <span class="m" dir="ltr">x</span> والصفر. فـ <span class="m" dir="ltr">|x − b| ≤ a</span> معناها: كل الأعداد اللي بعيدة عن <span class="m" dir="ltr">b</span> بمسافة <span class="m" dir="ltr">a</span> أو أقل، يعني الفترة اللي مركزها <span class="m" dir="ltr">b</span> وطولها <span class="m" dir="ltr">2a</span>: <span class="m" dir="ltr">b − a ≤ x ≤ b + a</span>.</p>
                 <p><strong>حالة صغيرة:</strong> <span class="m" dir="ltr">|x − 3| ≤ 4</span> ⇒ <span class="m" dir="ltr">−4 ≤ x − 3 ≤ 4</span> ⇒ نجمع <bdi dir="ltr">3</bdi> للثلاثة أطراف ⇒ <span class="m" dir="ltr">−1 ≤ x ≤ 7</span>، يعني <span class="m" dir="ltr">[−1, 7]</span>. الغلطة هنا إنك تطرح <bdi dir="ltr">3</bdi> بدل ما تجمعها، فتطلع <span class="m" dir="ltr">[−7, 1]</span>.</p>
+              </div>
+
+              <div class="widget-box wgt" id="abs-widget">
+                <div class="wgt-title">جرّب بنفسك: <span class="m" dir="ltr">|x − b|</span> هي المسافة بين <span class="m" dir="ltr">x</span> و <span class="m" dir="ltr">b</span> على خط الأعداد</div>
+                <div class="wgt-hint" style="margin-bottom:12px;">اسحب النقطة <span class="m" dir="ltr">x</span> بإيدك على الخط، أو حرّكها بأسهم الكيبورد بعد ما تدوس عليها. وغيّر المركز <span class="m" dir="ltr">b</span> ونصف القطر <span class="m" dir="ltr">a</span> وشوف الفترة بتكبر وتصغر وتتحرك.</div>
+                <div class="abs-plot"><svg id="abs-svg" tabindex="0" role="img" aria-label="خط أعداد عليه المركز والنقطة والمسافة بينهما"></svg></div>
+                <div class="abs-modes" role="group" aria-label="اختر صورة المتباينة">
+                  <button type="button" class="btn abs-mode is-on" data-mode="le"><bdi dir="ltr">|x − b| ≤ a</bdi></button>
+                  <button type="button" class="btn abs-mode" data-mode="gt"><bdi dir="ltr">|x − b| &gt; a</bdi></button>
+                </div>
+                <div class="abs-sliders">
+                  <div class="sld">
+                    <label for="abs-b">المركز <span class="m" dir="ltr">b</span></label>
+                    <output id="abs-b-val">1</output>
+                    <input type="range" id="abs-b" dir="ltr" min="-6" max="6" step="0.5" value="1" aria-label="المركز b" />
+                  </div>
+                  <div class="sld">
+                    <label for="abs-a">نصف القطر <span class="m" dir="ltr">a</span></label>
+                    <output id="abs-a-val">3</output>
+                    <input type="range" id="abs-a" dir="ltr" min="0" max="6" step="0.5" value="3" aria-label="نصف القطر a" />
+                  </div>
+                </div>
+                <div class="abs-read">
+                  <div class="abs-line">
+                    <span class="abs-k">المسافة بين <span class="m" dir="ltr">x</span> و <span class="m" dir="ltr">b</span></span>
+                    <span class="m abs-big" dir="ltr" id="abs-dist">|x − b| = 4</span>
+                  </div>
+                  <div class="abs-line">
+                    <span class="abs-k">الحل</span>
+                    <span class="abs-val" id="abs-sol"></span>
+                  </div>
+                  <div class="abs-verdict" id="abs-verdict"></div>
+                  <div class="wgt-hint" id="abs-why"></div>
+                </div>
               </div>
 
               <div class="sub-box">
@@ -4631,5 +4775,475 @@
   else wrapTables();
 })();
 </script>
+<script>
+/* =======================================================================
+   INTERACTIVE VISUALS: absolute value as distance, matrix product,
+   determinant as area. Each one is self-contained and renders in px
+   measured from its own container, so it fits 390px and 1280px alike.
+   ======================================================================= */
+(function () {
+  'use strict';
+
+  function num(n) {
+    var r = Math.round(n * 100) / 100;
+    var s = String(Math.abs(r));
+    if (s.indexOf('.') > -1) s = s.replace(/0+$/, '').replace(/\.$/, '');
+    return (r < 0 ? '−' : '') + s;
+  }
+  function fac(n) {
+    // a negative factor prints inside parentheses so a formula never reads "+ −3"
+    return n < 0 ? '(' + num(n) + ')' : num(n);
+  }
+  function niceStep(range, px, minPx) {
+    var steps = [0.5, 1, 2, 5, 10, 20, 50, 100];
+    var maxTicks = Math.max(3, Math.floor(px / (minPx || 52)));
+    var raw = range / maxTicks;
+    for (var i = 0; i < steps.length; i++) if (steps[i] >= raw) return steps[i];
+    return 100;
+  }
+  function onReady(fn) {
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fn);
+    else fn();
+  }
+
+  /* ---------------------------------------------------------------- 1 */
+  function initAbs() {
+    var host = document.querySelector('#abs-widget .abs-plot');
+    if (!host) return;
+    var svg = document.getElementById('abs-svg');
+    var bIn = document.getElementById('abs-b'), aIn = document.getElementById('abs-a');
+    var bOut = document.getElementById('abs-b-val'), aOut = document.getElementById('abs-a-val');
+    var distEl = document.getElementById('abs-dist');
+    var solEl = document.getElementById('abs-sol');
+    var verdictEl = document.getElementById('abs-verdict');
+    var whyEl = document.getElementById('abs-why');
+    var mode = 'le', b = 1, a = 3, x = 5;
+    var lay = { D: 10, padL: 34, padR: 34, W: 280 };
+    var ACC = 'var(--accent)', MUT = 'var(--text-muted)', GRN = 'var(--green)', RED = 'var(--red)', AMB = 'var(--amber)';
+
+    function dist() { return Math.abs(x - b); }
+    function satisfied() {
+      var dd = dist();
+      return mode === 'le' ? dd <= a + 1e-9 : dd > a + 1e-9;
+    }
+
+    function draw() {
+      var W = Math.max(260, host.clientWidth || 280);
+      var H = 128;
+      var padL = 32, padR = 32;
+      var D = Math.max(6, Math.ceil(Math.max(Math.abs(b - a), Math.abs(b + a), Math.abs(x), 5) + 0.6));
+      var axY = 86;
+      lay = { D: D, padL: padL, padR: padR, W: W };
+      var plotW = W - padL - padR;
+      function px(v) { return padL + (v + D) * plotW / (2 * D); }
+
+      svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+      svg.setAttribute('width', W);
+      svg.setAttribute('height', H);
+
+      var lo = b - a, hi = b + a;
+      var out = [];
+      out.push('<rect x="0" y="0" width="' + W + '" height="' + H + '" fill="transparent"/>');
+
+      // solution set shading, drawn as a thick band on the line itself
+      function band(from, to) {
+        var x1 = Math.max(padL - 6, Math.min(W - padR + 6, px(from)));
+        var x2 = Math.max(padL - 6, Math.min(W - padR + 6, px(to)));
+        if (x2 - x1 < 0.5) return;
+        out.push('<rect x="' + x1 + '" y="' + (axY - 9) + '" width="' + (x2 - x1) + '" height="18" rx="4" style="fill:' + ACC + '" fill-opacity="0.3"/>');
+        out.push('<line x1="' + x1 + '" y1="' + axY + '" x2="' + x2 + '" y2="' + axY + '" style="stroke:' + ACC + '" stroke-width="3.5" stroke-linecap="round"/>');
+      }
+      if (mode === 'le') band(lo, hi);
+      else { band(-D, lo); band(hi, D); }
+
+      // axis
+      out.push('<line x1="' + (padL - 8) + '" y1="' + axY + '" x2="' + (W - padR + 8) + '" y2="' + axY + '" style="stroke:' + MUT + '" stroke-width="1.5"/>');
+
+      // ticks and their labels, skipping any label that would collide
+      var step = niceStep(2 * D, plotW, 46);
+      var placed = [];
+      var placedTop = [];
+      function freeIn(arr, at, gap) {
+        for (var k = 0; k < arr.length; k++) if (Math.abs(arr[k] - at) < gap) return false;
+        return true;
+      }
+      function free(at, gap) { return freeIn(placed, at, gap); }
+      var k0 = Math.ceil(-D / step) * step;
+      var labels = '';
+      for (var v = k0; v <= D + 1e-9; v += step) {
+        var xv = px(v);
+        out.push('<line x1="' + xv + '" y1="' + (axY - 4) + '" x2="' + xv + '" y2="' + (axY + 4) + '" style="stroke:' + MUT + '" stroke-width="1.2" stroke-opacity="0.7"/>');
+        if (free(xv, 26)) {
+          labels += '<text x="' + xv + '" y="' + (axY + 20) + '" text-anchor="middle" font-size="11" style="fill:' + MUT + '">' + num(v) + '</text>';
+          placed.push(xv);
+        }
+      }
+
+      // x marker first so its label wins the row
+      var xpx = px(x), bpx = px(b);
+      var good = satisfied();
+      var xCol = good ? GRN : RED;
+      out.push('<circle cx="' + xpx + '" cy="' + axY + '" r="6.5" style="fill:' + xCol + '"/>');
+      placed.push(xpx);
+      var xLabel = '<text x="' + xpx + '" y="' + (axY + 20) + '" text-anchor="middle" font-size="12.5" font-weight="800" style="fill:' + xCol + '">x</text>';
+
+      // centre b, then the interval endpoints on the same row above the line
+      out.push('<circle cx="' + bpx + '" cy="' + axY + '" r="4.5" style="fill:' + ACC + '"/>');
+      placedTop.push(bpx);
+      var topLabels = '<text x="' + bpx + '" y="' + (axY - 15) + '" text-anchor="middle" font-size="12.5" font-weight="800" style="fill:' + ACC + '">b</text>';
+      if (a > 0.001) {
+        [lo, hi].forEach(function (e) {
+          var ex = px(e);
+          out.push('<line x1="' + ex + '" y1="' + (axY - 9) + '" x2="' + ex + '" y2="' + (axY + 9) + '" style="stroke:' + ACC + '" stroke-width="2"/>');
+          if (freeIn(placedTop, ex, 26)) {
+            topLabels += '<text x="' + ex + '" y="' + (axY - 15) + '" text-anchor="middle" font-size="11" font-weight="700" style="fill:' + ACC + '">' + num(e) + '</text>';
+            placedTop.push(ex);
+          }
+        });
+      }
+
+      // distance from x to b, drawn as a bracket above the line
+      var d = dist();
+      if (d > 0.001) {
+        var bx1 = Math.min(xpx, bpx), bx2 = Math.max(xpx, bpx);
+        var by = 46;
+        out.push('<line x1="' + bx1 + '" y1="' + by + '" x2="' + bx2 + '" y2="' + by + '" style="stroke:' + AMB + '" stroke-width="1.6"/>');
+        out.push('<line x1="' + bx1 + '" y1="' + (by - 5) + '" x2="' + bx1 + '" y2="' + (by + 5) + '" style="stroke:' + AMB + '" stroke-width="1.6"/>');
+        out.push('<line x1="' + bx2 + '" y1="' + (by - 5) + '" x2="' + bx2 + '" y2="' + (by + 5) + '" style="stroke:' + AMB + '" stroke-width="1.6"/>');
+        out.push('<line x1="' + bpx + '" y1="' + (axY - 10) + '" x2="' + bpx + '" y2="' + (by + 5) + '" style="stroke:' + AMB + '" stroke-width="1" stroke-opacity="0.45" stroke-dasharray="3 3"/>');
+        out.push('<line x1="' + xpx + '" y1="' + (axY - 10) + '" x2="' + xpx + '" y2="' + (by + 5) + '" style="stroke:' + AMB + '" stroke-width="1" stroke-opacity="0.45" stroke-dasharray="3 3"/>');
+        if (bx2 - bx1 > 40) {
+          out.push('<text x="' + ((bx1 + bx2) / 2) + '" y="' + (by - 9) + '" text-anchor="middle" font-size="12" font-weight="800" style="fill:' + AMB + '">' + num(d) + '</text>');
+        }
+      }
+
+      svg.innerHTML = out.join('') + labels + xLabel + topLabels;
+    }
+
+    function readout() {
+      bOut.textContent = num(b);
+      aOut.textContent = num(a);
+      var d = dist(), lo = b - a, hi = b + a;
+      distEl.textContent = '|x − b| = ' + num(d);
+      if (mode === 'le') {
+        solEl.innerHTML = '<span class="m" dir="ltr">[b − a, b + a] = [' + num(lo) + ', ' + num(hi) + ']</span>';
+      } else {
+        solEl.innerHTML = '<span class="m" dir="ltr">]−∞, ' + num(lo) + '[ ∪ ]' + num(hi) + ', ∞[</span>';
+      }
+      var good = satisfied();
+      verdictEl.className = 'abs-verdict ' + (good ? 'ok' : 'no');
+      if (mode === 'le') {
+        verdictEl.innerHTML = good
+          ? 'x جوه الفترة، فـ <span class="m" dir="ltr">|x − b| ≤ a</span> متحققة.'
+          : 'x بره الفترة، فـ <span class="m" dir="ltr">|x − b| ≤ a</span> مش متحققة.';
+        whyEl.textContent = a < 0.001
+          ? 'لو a = 0 مفيش مسافة مسموحة خالص، فالحل بيبقى نقطة واحدة بس هي b.'
+          : 'شرط واحد على المسافة، فاللي بيطلع حتة واحدة ملزوقة حوالين b وطولها ضعف a.';
+      } else {
+        verdictEl.innerHTML = good
+          ? 'x بره الفترة، وده بالظبط اللي الشرط عايزه.'
+          : 'x جوه الفترة، والشرط هنا عايزه يبقى بره.';
+        whyEl.textContent = a < 0.001
+          ? 'لو a = 0 الشرط بيبقى صحيح لكل الأعداد ما عدا b نفسه.'
+          : 'نفس الشرط بالعكس: العدد لازم يبعد عن b، فالحل بيتشق ناحيتين ويسيب فراغ في النص.';
+      }
+    }
+
+    function update() { draw(); readout(); }
+
+    function setX(v) {
+      var D = lay.D;
+      v = Math.round(v * 2) / 2;
+      x = Math.max(-D, Math.min(D, v));
+      update();
+    }
+    function fromClientX(cx) {
+      var rect = svg.getBoundingClientRect();
+      if (!rect.width) return x;
+      var scale = lay.W / rect.width;
+      var pxv = (cx - rect.left) * scale;
+      var plotW = lay.W - lay.padL - lay.padR;
+      return (pxv - lay.padL) * 2 * lay.D / plotW - lay.D;
+    }
+
+    var dragging = false;
+    svg.addEventListener('pointerdown', function (e) {
+      dragging = true;
+      try { svg.setPointerCapture(e.pointerId); } catch (err) {}
+      setX(fromClientX(e.clientX));
+      e.preventDefault();
+    });
+    svg.addEventListener('pointermove', function (e) {
+      if (!dragging) return;
+      setX(fromClientX(e.clientX));
+      e.preventDefault();
+    });
+    svg.addEventListener('pointerup', function () { dragging = false; });
+    svg.addEventListener('pointercancel', function () { dragging = false; });
+    svg.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowUp') { setX(x + 0.5); e.preventDefault(); }
+      else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') { setX(x - 0.5); e.preventDefault(); }
+    });
+
+    bIn.addEventListener('input', function () { b = parseFloat(bIn.value); update(); });
+    aIn.addEventListener('input', function () { a = parseFloat(aIn.value); update(); });
+
+    document.querySelectorAll('#abs-widget .abs-mode').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        mode = btn.dataset.mode;
+        document.querySelectorAll('#abs-widget .abs-mode').forEach(function (o) {
+          o.classList.toggle('is-on', o === btn);
+        });
+        update();
+      });
+    });
+
+    if (window.ResizeObserver) {
+      var lastW = 0;
+      new ResizeObserver(function () {
+        var w = host.clientWidth;
+        if (w && Math.abs(w - lastW) > 2) { lastW = w; update(); }
+      }).observe(host);
+    }
+    update();
+  }
+
+  /* ---------------------------------------------------------------- 2 */
+  function initMatProduct() {
+    var wrap = document.getElementById('mp-widget');
+    if (!wrap) return;
+    var aCells = wrap.querySelectorAll('#mp-A .mp-cell');
+    var bCells = wrap.querySelectorAll('#mp-B .mp-cell');
+    var outBtns = wrap.querySelectorAll('#mp-C button');
+    var detail = document.getElementById('mp-detail');
+    var active = { i: 0, j: 0 };
+    var ORD = ['الأول', 'التاني'];
+
+    function read(cells) {
+      return Array.prototype.map.call(cells, function (c) {
+        var v = parseFloat(c.querySelector('input').value);
+        return isFinite(v) ? v : 0;
+      });
+    }
+    function sumStr(terms) {
+      var s = '';
+      terms.forEach(function (t, idx) {
+        if (idx === 0) s = num(t);
+        else s += (t < 0 ? ' − ' + num(-t) : ' + ' + num(t));
+      });
+      return s;
+    }
+
+    function update() {
+      var A = read(aCells), B = read(bCells);
+      var C = [
+        A[0] * B[0] + A[1] * B[2],
+        A[0] * B[1] + A[1] * B[3],
+        A[2] * B[0] + A[3] * B[2],
+        A[2] * B[1] + A[3] * B[3]
+      ];
+      outBtns.forEach(function (btn, k) { btn.textContent = num(C[k]); });
+
+      Array.prototype.forEach.call(aCells, function (c) {
+        c.classList.toggle('hl', Number(c.dataset.r) === active.i);
+      });
+      Array.prototype.forEach.call(bCells, function (c) {
+        c.classList.toggle('hl', Number(c.dataset.c) === active.j);
+      });
+      outBtns.forEach(function (btn, k) {
+        btn.classList.toggle('on', Number(btn.dataset.i) === active.i && Number(btn.dataset.j) === active.j);
+      });
+
+      var i = active.i, j = active.j;
+      var t1 = A[i * 2] * B[j], t2 = A[i * 2 + 1] * B[2 + j];
+      var rowNames = ORD[i] + ' من <span class="m" dir="ltr">A</span>';
+      var colNames = ORD[j] + ' من <span class="m" dir="ltr">B</span>';
+      detail.innerHTML =
+        '<div class="mp-dhead">الخانة اللي في الصف ' + rowNames + ' والعمود ' + colNames + '</div>' +
+        '<div class="mp-eq" dir="ltr">' + fac(A[i * 2]) + ' × ' + fac(B[j]) + ' + ' + fac(A[i * 2 + 1]) + ' × ' + fac(B[2 + j]) + ' = ' + num(C[i * 2 + j]) + '</div>' +
+        '<div class="mp-sub" dir="ltr">' + sumStr([t1, t2]) + ' = ' + num(C[i * 2 + j]) + '</div>';
+    }
+
+    Array.prototype.forEach.call(wrap.querySelectorAll('#mp-A input, #mp-B input'), function (inp) {
+      inp.addEventListener('input', update);
+    });
+    outBtns.forEach(function (btn) {
+      var pick = function () { active = { i: Number(btn.dataset.i), j: Number(btn.dataset.j) }; update(); };
+      btn.addEventListener('mouseenter', pick);
+      btn.addEventListener('focus', pick);
+      btn.addEventListener('click', pick);
+    });
+    update();
+  }
+
+  /* ---------------------------------------------------------------- 3 */
+  function initDetArea() {
+    var wrap = document.getElementById('det-widget');
+    if (!wrap) return;
+    var mat = document.getElementById('det-mat');
+    var inputs = mat.querySelectorAll('input');
+    var canvas = wrap.querySelector('.det-canvas');
+    var svg = document.getElementById('det-svg');
+    var readEl = document.getElementById('det-read');
+    var invBtn = document.getElementById('det-inv');
+    var inv = false;
+    var shown = null;
+    var ACC = 'var(--accent)', MUT = 'var(--text-muted)', AMB = 'var(--amber)', GRN = 'var(--green)';
+
+    function vals() {
+      var v = Array.prototype.map.call(inputs, function (i) {
+        var n = parseFloat(i.value);
+        return isFinite(n) ? n : 0;
+      });
+      return { a: v[0], b: v[1], c: v[2], d: v[3] };
+    }
+    function imagePts(m) {
+      return [[0, 0], [m.a, m.c], [m.a + m.b, m.c + m.d], [m.b, m.d]];
+    }
+    var UNIT = [[0, 0], [1, 0], [1, 1], [0, 1]];
+
+    function target() {
+      var m = vals(), det = m.a * m.d - m.b * m.c;
+      if (inv && Math.abs(det) > 1e-9) return UNIT;
+      return imagePts(m);
+    }
+
+    function render(pts) {
+      var m = vals();
+      var det = m.a * m.d - m.b * m.c;
+      var W = Math.max(220, Math.min(420, (canvas.clientWidth || 260) - 12));
+      var H = W;
+      var all = pts.concat(UNIT);
+      var E = 1;
+      all.forEach(function (p) { E = Math.max(E, Math.abs(p[0]), Math.abs(p[1])); });
+      E = Math.ceil(E + 0.7);
+      svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+      svg.setAttribute('width', W);
+      svg.setAttribute('height', H);
+
+      function px(p) {
+        return [
+          W / 2 + p[0] * (W / (2 * E)),
+          H / 2 - p[1] * (H / (2 * E))
+        ];
+      }
+      function poly(ptsArr) {
+        return ptsArr.map(function (p) { var q = px(p); return q[0].toFixed(2) + ',' + q[1].toFixed(2); }).join(' ');
+      }
+
+      var out = [];
+      out.push('<rect x="0" y="0" width="' + W + '" height="' + H + '" style="fill:var(--bg-surface)"/>');
+
+      var step = E <= 6 ? 1 : (E <= 12 ? 2 : 5);
+      var lines = '';
+      for (var g = -E; g <= E + 1e-9; g += step) {
+        var gp = px([g, 0]);
+        var gv = px([0, g]);
+        lines += '<line x1="' + gp[0] + '" y1="0" x2="' + gp[0] + '" y2="' + H + '" style="stroke:' + MUT + '" stroke-width="1" stroke-opacity="0.16"/>';
+        lines += '<line x1="0" y1="' + gv[1] + '" x2="' + W + '" y2="' + gv[1] + '" style="stroke:' + MUT + '" stroke-width="1" stroke-opacity="0.16"/>';
+      }
+      out.push(lines);
+
+      var o = px([0, 0]);
+      out.push('<line x1="0" y1="' + o[1] + '" x2="' + W + '" y2="' + o[1] + '" style="stroke:' + MUT + '" stroke-width="1.4" stroke-opacity="0.55"/>');
+      out.push('<line x1="' + o[0] + '" y1="0" x2="' + o[0] + '" y2="' + H + '" style="stroke:' + MUT + '" stroke-width="1.4" stroke-opacity="0.55"/>');
+
+      // the original unit square, always visible for comparison
+      out.push('<polygon points="' + poly(UNIT) + '" style="fill:none;stroke:' + MUT + ';stroke-width:1.6;stroke-dasharray:5 4;stroke-opacity:0.85"/>');
+
+      var degenerate = Math.abs(det) < 1e-9;
+      if (inv && !degenerate) {
+        // keep the parallelogram visible as the shape the inverse is undoing
+        out.push('<polygon points="' + poly(imagePts(m)) + '" style="fill:none;stroke:' + ACC + ';stroke-width:1.6;stroke-dasharray:4 4;stroke-opacity:0.55"/>');
+      }
+      if (degenerate) {
+        out.push('<polygon points="' + poly(pts) + '" style="fill:none;stroke:' + AMB + ';stroke-width:5;stroke-linejoin:round;stroke-linecap:round"/>');
+      } else {
+        out.push('<polygon points="' + poly(pts) + '" style="fill:' + ACC + ';fill-opacity:0.34;stroke:' + ACC + ';stroke-width:2.4;stroke-linejoin:round"/>');
+      }
+      pts.forEach(function (p) {
+        var q = px(p);
+        out.push('<circle cx="' + q[0] + '" cy="' + q[1] + '" r="3.2" style="fill:' + (degenerate ? AMB : ACC) + '"/>');
+      });
+      svg.innerHTML = out.join('');
+      shown = pts;
+    }
+
+    function animateTo(pts) {
+      if (!shown) { render(pts); return; }
+      var from = shown.map(function (p) { return p.slice(); });
+      var t0 = null, dur = 420;
+      function frame(ts) {
+        if (t0 === null) t0 = ts;
+        var t = Math.min(1, (ts - t0) / dur);
+        var e = t < 0.5 ? 2 * t * t : -1 + (4 - 2 * t) * t;
+        var mid = from.map(function (p, k) {
+          return [p[0] + (pts[k][0] - p[0]) * e, p[1] + (pts[k][1] - p[1]) * e];
+        });
+        render(mid);
+        if (t < 1) requestAnimationFrame(frame);
+        else render(pts);
+      }
+      requestAnimationFrame(frame);
+    }
+
+    function readout() {
+      var m = vals();
+      var det = m.a * m.d - m.b * m.c;
+      var deg = Math.abs(det) < 1e-9;
+      var html = '';
+      html += '<div class="abs-line"><span class="abs-k">المحدد</span><span class="m" dir="ltr">det = ' + fac(m.a) + ' × ' + fac(m.d) + ' − ' + fac(m.b) + ' × ' + fac(m.c) + ' = ' + num(det) + '</span></div>';
+      if (inv && !deg) {
+        html += '<div class="abs-line"><span class="abs-k">مساحة الشكل بعد المعكوس</span><span class="m abs-big" dir="ltr">1</span></div>';
+        html += '<div class="abs-line"><span class="abs-k">محدد المعكوس</span><span class="m" dir="ltr">det(A⁻¹) = 1 / ' + num(det) + ' = ' + num(1 / det) + '</span></div>';
+        html += '<div class="det-note good">المعكوس رجّع الشكل تاني لمربع الوحدة اللي مساحته 1، ومساحته الأصلية كانت ' + num(Math.abs(det)) + ' فاتقسمت على المحدد.</div>';
+      } else if (deg) {
+        html += '<div class="abs-line"><span class="abs-k">المساحة</span><span class="m abs-big" dir="ltr">|det| = 0</span></div>';
+        html += '<div class="det-note warn">المحدد وصل صفر: متوازي الأضلاع انطبق على خط واحد، فمساحته صفر، والتحويل مش قابل للعكس خالص ومفيش A⁻¹.</div>';
+      } else {
+        html += '<div class="abs-line"><span class="abs-k">المساحة</span><span class="m abs-big" dir="ltr">|det| = ' + num(Math.abs(det)) + '</span></div>';
+        html += '<div class="det-note' + (det > 0 ? ' good' : ' warn') + '">' + (det > 0
+          ? 'المربع اتكبّر ومساحته بقت ' + num(Math.abs(det)) + ' ضعف، والاتجاه لسه زي ما هو.'
+          : 'المساحة بقت ' + num(Math.abs(det)) + '، والاتجاه اتقلب لأن المحدد سالب.') + '</div>';
+      }
+      readEl.innerHTML = html;
+      invBtn.disabled = deg;
+      invBtn.innerHTML = inv
+        ? 'رجّع <span class="m" dir="ltr" style="border:none;background:none;padding:0;margin:0 2px;">A</span>'
+        : 'طبّق المعكوس <span class="m" dir="ltr" style="border:none;background:none;padding:0;margin:0 2px;">A⁻¹</span>';
+      invBtn.style.opacity = deg ? '0.5' : '';
+    }
+
+    function update(anim) {
+      var t = target();
+      if (anim) animateTo(t); else render(t);
+      readout();
+    }
+
+    Array.prototype.forEach.call(inputs, function (i) {
+      i.addEventListener('input', function () { update(false); });
+    });
+    invBtn.addEventListener('click', function () {
+      inv = !inv;
+      update(true);
+    });
+    if (window.ResizeObserver) {
+      var lastW = 0;
+      new ResizeObserver(function () {
+        var w = canvas.clientWidth;
+        if (w && Math.abs(w - lastW) > 2) { lastW = w; render(target()); }
+      }).observe(canvas);
+    }
+    update(false);
+  }
+
+  onReady(function () {
+    initAbs();
+    initMatProduct();
+    initDetArea();
+  });
+})();
+</script>
+
 </body>
 </html>
